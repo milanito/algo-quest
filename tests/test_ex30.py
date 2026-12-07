@@ -5,6 +5,7 @@ Run them with:  python algo.py test 30
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 30
@@ -53,6 +54,7 @@ def test_island_size():
     eq(island_size(copy(G), 1, 1), 3)
     eq(island_size(copy(G), 1, 3), 3)
     eq(island_size(copy(G), 3, 0), 1)
+    eq(island_size(copy(G), 0, 3), 0)   # water
 
 
 def test_diagonal_is_not_connected():
@@ -116,3 +118,5 @@ def test_bonus_shortest_path():
     eq(shortest_path(copy(M), (0, 0), (2, 0)), 6)
     eq(shortest_path(copy(M), (0, 0), (0, 0)), 0)
     eq(shortest_path(copy(G), (0, 0), (3, 0)), -1)
+    eq(shortest_path(copy(G), (0, 0), (0, 3)), -1)   # goal is water
+    eq(shortest_path(copy(G), (0, 3), (0, 0)), -1)   # start is water

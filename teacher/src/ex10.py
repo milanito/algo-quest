@@ -129,7 +129,8 @@ def test_not_hills(L):
 
 
 def test_empty_list_raises_exception():
-    raises(hill, [])
+    e = raises(hill, [])
+    check(str(e) == "Empty list", 'the message must be exactly "Empty list", you wrote %r' % str(e))
 
 
 def test_stops_as_soon_as_it_is_not_a_hill():
@@ -151,6 +152,9 @@ def test_bonus_count_peaks():
     eq(count_peaks([1, 3, 3, 1]), 0)
     eq(count_peaks([]), 0)
     eq(count_peaks([5, 1, 5, 1, 5]), 1)
+    eq(count_peaks([9, 1, 2]), 0)
+    eq(count_peaks([2, 1, 9]), 0)
+    eq(count_peaks([9, 9, 1, 2, 9]), 0)
 '''
 
 HINTS = [

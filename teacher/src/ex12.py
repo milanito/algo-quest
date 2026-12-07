@@ -18,7 +18,7 @@ Write three functions:
   histogram(L, size)     L only contains integers between 0 and size - 1.
                          Return a list H of length `size` such that H[v] is the
                          number of times v appears in L.
-                         You must read L ONLY ONCE.
+                         You must read L ONLY ONCE (one loop over L, no second pass).
   (bonus) cumulative(H)  a new list C with C[i] = H[0] + H[1] + ... + H[i].
 '''
 
@@ -157,6 +157,16 @@ def test_bonus_cumulative():
     eq(cumulative([5, 3, 3, 1]), [5, 8, 11, 12])
     eq(cumulative([]), [])
     eq(cumulative([0, 0, 2]), [0, 0, 2])
+def test_one_loop_reads_the_list():
+    check(loops_over(EX, "histogram") <= 1, "read L with ONE loop: no second pass over L is needed")
+
+
+def test_bonus_cumulative_is_a_new_list_and_input_untouched():
+    H = [5, 3, 3, 1]
+    C = cumulative(H)
+    unchanged([5, 3, 3, 1], H, "histogram H")
+    check(C is not H, "cumulative must return a NEW list")
+
 '''
 
 HINTS = [
@@ -191,7 +201,7 @@ DEBRIEF = r'''
 WHAT YOU PRACTISED
   • TABLE LOOKUP: a value is used directly as an INDEX. This single idea powers
     counting sort, bucket tricks, and nearly every "count how many of each"
-    problem. (Info-sup 2017 / 2020: hist, int the digits case: size 10.)
+    problem. (Info-sup 2017 / 2020: hist, in the digits case: size 10.)
   • Building a list with a loop and append. (In Python you may know `[0] * n`:
     it's a list operator, forbidden in the exams. Now you know how it works.)
   • Why new_list matters: each call returns a DIFFERENT list. Keep this in mind

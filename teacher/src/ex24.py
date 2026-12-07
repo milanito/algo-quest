@@ -188,6 +188,8 @@ def test_is_symmetric():
     eq(is_symmetric([[1, 2], [2, 5]]), True)
     eq(is_symmetric([[1, 2], [3, 5]]), False)
     eq(is_symmetric([[7]]), True)
+    eq(is_symmetric([[1, 2, 3], [2, 5, 6]]), False)
+    eq(is_symmetric([[1, 2], [2, 5], [3, 6]]), False)
     eq(is_symmetric([[1, 2, 3], [4, 5, 6]]), False)
     eq(is_symmetric([[1, 2, 3], [2, 5, 6], [3, 6, 9]]), True)
     eq(is_symmetric(identity(5)), True)

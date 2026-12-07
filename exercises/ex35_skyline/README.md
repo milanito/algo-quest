@@ -11,7 +11,8 @@ possible banner between the towers. Two problems, one skyline, a very clever ide
 ## 🎯 Mission
 
 ```text
-H is a list of heights (integers >= 0), each tower has width 1.
+H is a list of heights (integers >= 0), each tower has width 1. H may be empty (the answer is 0
+for both functions).
 
   trapped_water(H)    after the rain, how many units of water stay between the towers?
                       The water above a tower is limited by the highest tower on its left
@@ -39,7 +40,7 @@ H is a list of heights (integers >= 0), each tower has width 1.
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 35` warns you if you drift away from the toolbox (it never blocks you).

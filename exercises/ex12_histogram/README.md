@@ -19,7 +19,7 @@ Write three functions:
   histogram(L, size)     L only contains integers between 0 and size - 1.
                          Return a list H of length `size` such that H[v] is the
                          number of times v appears in L.
-                         You must read L ONLY ONCE.
+                         You must read L ONLY ONCE (one loop over L, no second pass).
   (bonus) cumulative(H)  a new list C with C[i] = H[0] + H[1] + ... + H[i].
 ```
 
@@ -38,7 +38,7 @@ Write three functions:
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 12` warns you if you drift away from the toolbox (it never blocks you).

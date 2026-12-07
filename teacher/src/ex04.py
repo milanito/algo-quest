@@ -34,7 +34,7 @@ LINK = r'''
 Exercises 01-03 looked for a KNOWN value. Here we look for an UNKNOWN one:
 the best candidate so far is remembered (by its position!) and challenged by
 every new element. You will call min_max_positions many times later:
-hailstones (ex 16), counting sort (ex 14), the sorting guild (ex 19), the grand median (ex 36).
+hailstones (ex 16) and counting sort (ex 14); the same "remember the best candidate" idea returns in selection sort (ex 19).
 '''
 
 TEAM = r'''
@@ -114,7 +114,8 @@ def test_negative_values():
 
 
 def test_empty_list_raises_exception():
-    raises(min_max_positions, [])
+    e = raises(min_max_positions, [])
+    check(str(e) == "empty list", 'the message must be exactly "empty list", you wrote %r' % str(e))
 
 
 def test_one_pass_only():
@@ -134,6 +135,10 @@ def test_bonus_value_range():
     eq(value_range([4, 10, 2]), 8)
     eq(value_range([7]), 0)
     raises(value_range, [])
+def test_a_single_loop_over_the_list():
+    check(loops_over(EX, "min_max_positions") == 1,
+          "the statement asks for ONE pass: a single loop must find both the minimum and the maximum")
+
 '''
 
 HINTS = [

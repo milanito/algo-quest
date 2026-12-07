@@ -50,7 +50,7 @@ def max_run_bounds(L):
     ending_here = L[0]
     start = 0
     for i in range(1, len(L)):
-        if ending_here > 0:
+        if ending_here >= 0:
             ending_here = ending_here + L[i]
         else:
             ending_here = L[i]

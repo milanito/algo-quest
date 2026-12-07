@@ -198,6 +198,11 @@ def test_bonus_integer_sqrt():
     eq(integer_sqrt(16), 4)
     eq(integer_sqrt(10 ** 12), 10 ** 6)
     eq(integer_sqrt(10 ** 12 - 1), 10 ** 6 - 1)
+def test_bonus_integer_sqrt_huge():
+    eq(integer_sqrt(10 ** 18), 10 ** 9)
+    eq(integer_sqrt(10 ** 18 - 1), 10 ** 9 - 1)
+    eq(integer_sqrt(2 * 10 ** 18), 1414213562)
+
 '''
 
 HINTS = [

@@ -11,7 +11,7 @@ tell me their secrets."
 
 MISSION = r'''
 Natural numbers only (n >= 0). The digit list has the LEAST significant digit
-FIRST (the units digit is at index 0). No str(), no int(), no // on strings:
+FIRST (the units digit is at index 0). No str() and no int():
 only arithmetic with // and %.
 
   int_to_digits(n)       the digits of n in base 10; 0 gives [0].
@@ -185,6 +185,11 @@ def test_bonus_digits_in_base():
     eq(digits_in_base(0, 2), [0])
     eq(digits_in_base(255, 8), [7, 7, 3])
     eq(digits_in_base(1204, 10), [4, 0, 2, 1])
+def test_no_str_or_int_conversion():
+    for name in ("int_to_digits", "digits_to_int", "sum_digits"):
+        bad = calls_in(EX, name) & {"str", "int"}
+        check(not bad, "%s must only use arithmetic (// and %%), not %s()" % (name, sorted(bad)[0] if bad else ""))
+
 '''
 
 HINTS = [

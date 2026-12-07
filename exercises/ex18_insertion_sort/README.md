@@ -36,7 +36,7 @@ Write, all IN PLACE (the list is modified, nothing is returned):
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 18` warns you if you drift away from the toolbox (it never blocks you).

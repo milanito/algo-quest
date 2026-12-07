@@ -5,6 +5,7 @@ Run them with:  python algo.py test 13
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 13
@@ -61,7 +62,8 @@ def test_single_character():
 
 
 def test_most_frequent_of_empty_text_raises():
-    raises(most_frequent_char, "")
+    e = raises(most_frequent_char, "")
+    check(str(e) == "empty text", 'the message must be exactly "empty text", you wrote %r' % str(e))
 
 
 def test_long_text():

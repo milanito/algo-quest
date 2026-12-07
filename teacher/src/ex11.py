@@ -169,6 +169,10 @@ def test_bonus_max_window_sum():
     eq(max_window_sum([1, 3, 2, 6, 1, 1], 3), 11)
     eq(max_window_sum([5], 1), 5)
     eq(max_window_sum([1, 2], 3), -1)
+    eq(max_window_sum([1, 2, 3], 2), 5)
+    eq(max_window_sum([9, 1, 1], 2), 10)
+    eq(max_window_sum([1, 1, 9], 1), 9)
+    eq(max_window_sum([1, 1, 9], 3), 11)
     rnd = random.Random(1)
     L = [rnd.randint(-5, 9) for _ in range(30)]
     best = max(sum(L[i:i + 4]) for i in range(len(L) - 3))

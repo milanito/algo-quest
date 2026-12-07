@@ -213,7 +213,7 @@ WHAT YOU PRACTISED
   • A return value that plays two roles: for `arithmetic`, "0" means "no
     progression OR constant list". Both are not-interesting and the exam asked
     for it. Be careful with such conventions: document them.
-    (Info-sup 2019: Progression arithmétique; Info-sup 2023: Lucas.)
+    (Info-sup 2019: arithmetic progression; Info-sup 2023: Lucas.)
 
 TRICKS TO KEEP
   • Name the reference: `ratio = L[1] - L[0]`. Comparing with a named value

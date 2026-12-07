@@ -33,7 +33,7 @@ EXAMPLES = r'''
 LINK = r'''
 Exercise 02 said "yes or no". Exercise 03 says "where". Look: is_present(x, L)
 is simply   first_index(x, L) != -1.   The same loop, a richer answer.
-You will reuse first_index in Chapter 7 to search matrices row by row.
+The same "first position where something happens" idea comes back in binary search (ex 20).
 '''
 
 TEAM = r'''

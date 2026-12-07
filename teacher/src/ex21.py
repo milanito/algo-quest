@@ -16,7 +16,7 @@ Write:
                       containing all elements of A and B. A and B are not modified.
                       Exactly len(A) + len(B) appends, and every element of A and
                       B is compared a limited number of times (no re-sorting!).
-  merge_unique(A, B)  same, but a value present in both lists (or repeated) is kept
+  merge_unique(A, B)  same, but a value present in both lists is kept
                       only ONCE in the result. A and B have no duplicates inside.
   common(A, B)        the sorted list of values present in BOTH lists
                       (A and B sorted, no duplicates inside).
@@ -196,6 +196,9 @@ def test_common():
     eq(common([1, 4, 9], [4, 5, 9]), [4, 9])
     eq(common([1, 2], [3, 4]), [])
     eq(common([], [1]), [])
+    eq(common([1, 4, 9], [4, 5]), [4])
+    eq(common([4, 5], [1, 4, 9]), [4])
+    eq(common([1, 2, 3], [3]), [3])
     eq(common([1, 2, 3], [1, 2, 3]), [1, 2, 3])
     n = 20000
     eq(len(common(list(range(0, n, 2)), list(range(0, n, 3)))), len(range(0, n, 6)))

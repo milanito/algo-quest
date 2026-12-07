@@ -5,6 +5,7 @@ Run them with:  python algo.py test 20
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 20
@@ -98,3 +99,7 @@ def test_bonus_integer_sqrt():
     eq(integer_sqrt(16), 4)
     eq(integer_sqrt(10 ** 12), 10 ** 6)
     eq(integer_sqrt(10 ** 12 - 1), 10 ** 6 - 1)
+def test_bonus_integer_sqrt_huge():
+    eq(integer_sqrt(10 ** 18), 10 ** 9)
+    eq(integer_sqrt(10 ** 18 - 1), 10 ** 9 - 1)
+    eq(integer_sqrt(2 * 10 ** 18), 1414213562)

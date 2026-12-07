@@ -5,6 +5,7 @@ Run them with:  python algo.py test 4
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 4
@@ -40,7 +41,8 @@ def test_negative_values():
 
 
 def test_empty_list_raises_exception():
-    raises(min_max_positions, [])
+    e = raises(min_max_positions, [])
+    check(str(e) == "empty list", 'the message must be exactly "empty list", you wrote %r' % str(e))
 
 
 def test_one_pass_only():
@@ -60,3 +62,6 @@ def test_bonus_value_range():
     eq(value_range([4, 10, 2]), 8)
     eq(value_range([7]), 0)
     raises(value_range, [])
+def test_a_single_loop_over_the_list():
+    check(loops_over(EX, "min_max_positions") == 1,
+          "the statement asks for ONE pass: a single loop must find both the minimum and the maximum")

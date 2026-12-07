@@ -178,8 +178,8 @@ WHAT YOU PRACTISED
   • Reading the code of someone else. old_check is correct but keeps looping
     after it has found a problem (it only sets ok = False). It always costs n-1
     iterations. This very function, and the optimisation, are exam classics
-    (Info-sup 2016, 2018 and 2019: "Que fait la fonction test ? ... version Python
-    plus optimale").
+    (Info-sup 2016, 2018 and 2019: "What does this function do? ... write a more
+    optimal Python version").
   • A loop that proves a UNIVERSAL statement ("for ALL pairs, ...") stops at the
     first counter-example. "There exists..." stops at the first example.
 

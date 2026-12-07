@@ -45,7 +45,7 @@ skipped? Compare your solutions in the group.
 '''
 
 SOLO = r'''
-BONUS  count_cursed(G): number of cursed cells whose neighbours are ALL safe
+BONUS  count_isolated(G): number of cursed cells whose neighbours are ALL safe
 (isolated mines). Use count_neighbours.
 '''
 
@@ -89,7 +89,7 @@ new_matrix = previous(24, "new_matrix")
 
 
 def in_grid(G, i, j):
-    return 0 <= i < len(G) and 0 <= j < len(G[0])
+    return i >= 0 and i < len(G) and j >= 0 and j < len(G[0])
 
 
 def count_neighbours(G, i, j):
@@ -200,7 +200,7 @@ HINTS = [
     ''',
     r'''
     def in_grid(G, i, j):
-        return 0 <= i < len(G) and 0 <= j < len(G[0])
+        return i >= 0 and i < len(G) and j >= 0 and j < len(G[0])
 
     def count_neighbours(G, i, j):
         cpt = 0

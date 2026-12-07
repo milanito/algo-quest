@@ -37,7 +37,7 @@ function ends with   return something   it is probably not in place.
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 6` warns you if you drift away from the toolbox (it never blocks you).
@@ -45,7 +45,7 @@ function ends with   return something   it is probably not in place.
 ## 🔗 Link with what you already built
 
 `swap` is the most important tool of the next 20 exercises: reverse (07),
-deleting/inserting in sorted lists (18-19), selection sort (23), bubble sort (25)...
+insertion sort (18), selection sort (19), partition (23)...
 Write it once, write it well. (Remember the temp-variable trick: you cannot
 overwrite L[i] before you saved it!)
 

@@ -201,7 +201,8 @@ def test_step_matches_reference_on_many_numbers():
 
 def test_repdigits_are_forbidden():
     for n in (0, 1111, 2222, 9999):
-        raises(kaprekar_step, n)
+        e = raises(kaprekar_step, n)
+        check(str(e) == "repdigit", 'the message must be exactly "repdigit", you wrote %r' % str(e))
 
 
 def test_sequence():

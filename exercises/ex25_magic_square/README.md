@@ -20,7 +20,8 @@ M is a square n x n matrix of integers (n >= 1). Write:
   is_magic(M)         True if all the rows, all the columns and the two diagonals have
                       the SAME sum. (Do NOT require different numbers.)
   is_perfect_magic(M) True if is_magic(M) AND the cells contain exactly the numbers
-                      1, 2, ..., n*n, each once. (Use a table: histogram from ex 12!)
+                      1, 2, ..., n*n, each once. (Use a table: histogram from ex 12! Check that every value is between 1 and n*n BEFORE
+                         building the table, then read the cells with two nested loops.)
 ```
 
 ## 🧪 Examples
@@ -39,7 +40,7 @@ False
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 25` warns you if you drift away from the toolbox (it never blocks you).

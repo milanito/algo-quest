@@ -5,6 +5,7 @@ Run them with:  python algo.py test 26
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 26
@@ -12,6 +13,7 @@ EX = 26
 
 spiral_order = fn(EX, "spiral_order")
 spiral_matrix = fn(EX, "spiral_matrix")
+spiral_positions = fn(EX, "spiral_positions")
 ring_sum = fn(EX, "ring_sum")
 
 
@@ -61,3 +63,10 @@ def test_ring_sum():
     eq(ring_sum(M4, 1), 34)
     eq(ring_sum([[3]], 0), 3)
     eq(ring_sum([[1, 2], [3, 4]], 0), 10)
+
+def test_bonus_spiral_positions():
+    eq(spiral_positions(1, 1), [(0, 0)])
+    eq(spiral_positions(2, 3), [(0, 0), (0, 1), (0, 2), (1, 2), (1, 1), (1, 0)])
+    eq(spiral_positions(3, 1), [(0, 0), (1, 0), (2, 0)])
+    eq(len(spiral_positions(5, 4)), 20)
+    eq(spiral_positions(3, 3)[8], (1, 1))

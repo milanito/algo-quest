@@ -18,7 +18,7 @@ This first exercise teaches the ROUTINE you will repeat for every quest:
    3. Run   python algo.py test 0   and read what it tells you.
    4. Stuck?   python algo.py hint 0      Passed?   python algo.py debrief 0
 
-Now write two functions:
+Now write two functions (plus a bonus one for your Solo Corner):
 
    shelf_size(shelf)   returns the number of books on the shelf
                        (a shelf is a Python list, e.g. [12, 7, 7, 30]).

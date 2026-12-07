@@ -195,7 +195,7 @@ def test_a_queue_only_log_needs_two_items_inside():
     eq(classify(L), "both")
 
 
-def test_long_logs_are_linear():
+def test_long_logs():
     n = 40000
     log = [("in", i) for i in range(n)] + [("out", i) for i in range(n)]
     eq(classify(log), "queue")
@@ -248,6 +248,10 @@ def test_bonus_min_on_top():
     eq(min_on_top([("in", 5), ("in", 3), ("out", 3), ("out", 5)]), 3)
     eq(min_on_top([("in", 5), ("in", 9), ("out", 9)]), 5)
     eq(min_on_top([("in", 4), ("out", 4)]), 4)
+def test_queue_does_not_remove_from_the_front():
+    check(not pops_with_argument(EX, "simulate_queue"),
+          "simulate_queue must not use pop(0): keep a `head` index instead (and pop(0) is O(n))")
+
 '''
 
 HINTS = [
@@ -297,9 +301,9 @@ WHAT YOU PRACTISED
 TRICKS TO KEEP
   • Classification by two independent checks, then combine the booleans: simpler
     and safer than one tangled loop.
-  • "both" happens when at most one value is ever inside at a time (or the box
-    is used in a way where LIFO and FIFO agree). Look for the smallest logs that
-    separate the two behaviours: two values inside is enough.
+  • "both" happens when LIFO and FIFO agree on every "out", for example when at most
+    one value is inside whenever something comes out. The smallest logs that separate
+    the two behaviours need two values inside followed by an "out".
 
 COMPLEXITY
   • O(length of the log) for each check.

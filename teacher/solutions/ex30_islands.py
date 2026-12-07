@@ -13,13 +13,15 @@ def _explore(G, seen, i, j):
         for (da, db) in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
             x = a + da
             y = b + db
-            if 0 <= x < len(G) and 0 <= y < len(G[0]) and G[x][y] == 1 and not seen[x][y]:
+            if x >= 0 and x < len(G) and y >= 0 and y < len(G[0]) and G[x][y] == 1 and not seen[x][y]:
                 seen[x][y] = True
                 stack.append((x, y))
     return size
 
 
 def island_size(G, i, j):
+    if G[i][j] == 0:
+        return 0
     seen = new_matrix(len(G), len(G[0]), False)
     return _explore(G, seen, i, j)
 
@@ -48,6 +50,8 @@ def biggest_island(G):
 
 
 def shortest_path(G, start, goal):
+    if G[start[0]][start[1]] == 0 or G[goal[0]][goal[1]] == 0:
+        return -1
     dist = new_matrix(len(G), len(G[0]), -1)
     queue = [start]
     dist[start[0]][start[1]] = 0
@@ -60,7 +64,7 @@ def shortest_path(G, start, goal):
         for (da, db) in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
             x = a + da
             y = b + db
-            if 0 <= x < len(G) and 0 <= y < len(G[0]) and G[x][y] == 1 and dist[x][y] == -1:
+            if x >= 0 and x < len(G) and y >= 0 and y < len(G[0]) and G[x][y] == 1 and dist[x][y] == -1:
                 dist[x][y] = dist[a][b] + 1
                 queue.append((x, y))
     return -1

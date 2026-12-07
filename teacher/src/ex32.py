@@ -10,7 +10,7 @@ refuses everything after. Can you work out who gets served?
 '''
 
 MISSION = r'''
-The belt is a list of prices (positive integers) in the order the books were put on it.
+The belt is a list of prices (positive integers, at most 10000) in the order the books were put on it.
 The customer's budget is a positive integer.
 
   bought(prices, budget)      how many books are bought: the books are taken IN ORDER and
@@ -50,9 +50,9 @@ strategy work if you wanted to maximise the TOTAL VALUE of the books instead?
 '''
 
 SOLO = r'''
-BONUS  max_books_value(prices, values, budget): each book has a price and a value. Show
-with a small example that cheapest-first can be wrong for the maximal total value. Write
-a function that returns the best total value among baskets of at most 3 books.
+BONUS  best_value_3(prices, values, budget): each book has a price and a value. Return the
+best total value among baskets of at most 3 books whose prices fit in the budget. Show with a
+small example that "cheapest first" can be wrong for the maximal total value.
 '''
 
 ALLOW = []
@@ -234,6 +234,7 @@ def test_bonus_best_value_3():
     eq(best_value_3([5, 4, 3], [10, 7, 6], 3), 6)
     eq(best_value_3([5, 4, 3], [10, 7, 6], 1), 0)
     eq(best_value_3([1, 1, 1, 1], [1, 2, 3, 4], 3), 9)
+    eq(best_value_3([1, 1, 1, 1], [4, 3, 2, 1], 3), 9)
 '''
 
 HINTS = [

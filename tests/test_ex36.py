@@ -5,6 +5,7 @@ Run them with:  python algo.py test 36
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 36
@@ -32,7 +33,8 @@ def test_median_slow_examples():
 
 
 def test_median_slow_empty_raises():
-    raises(median_slow, [], [])
+    e = raises(median_slow, [], [])
+    check(str(e) == "no elements", 'the message must be exactly "no elements", you wrote %r' % str(e))
 
 
 def test_median_slow_keeps_inputs():
@@ -115,7 +117,8 @@ def test_median_two_random_against_reference():
 
 
 def test_median_two_empty_raises():
-    raises(median_two, [], [])
+    e = raises(median_two, [], [])
+    check(str(e) == "no elements", 'the message must be exactly "no elements", you wrote %r' % str(e))
 
 
 def test_median_two_huge():
@@ -131,4 +134,5 @@ def test_bonus_percentile():
     eq(percentile_two(A, B, 0), 1)
     eq(percentile_two(A, B, 100), 8)
     eq(percentile_two(A, B, 50), 4)
-    raises(percentile_two, [], [], 50)
+    e = raises(percentile_two, [], [], 50)
+    check(str(e) == "no elements", 'the message must be exactly "no elements", you wrote %r' % str(e))

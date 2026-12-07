@@ -31,7 +31,7 @@ False
 LINK = r'''
 `count` (exercise 01) answers a bigger question than needed: it tells HOW MANY
 when we only need IF. is_present_slow reuses it; is_present beats it.
-(Later, in Kaprekar's quest, you will need is_present to detect cycles.)
+(Later, in ex 17, the same "have I already seen this?" question will detect cycles.)
 '''
 
 TEAM = r'''
@@ -196,8 +196,8 @@ COMPLEXITY (best / average / worst when x is present, n = len(L))
 
 TRICK TO KEEP
   • Whenever the question is a yes/no, ask yourself: "can I stop early?"
-    Exams explicitly grade optimisation ("Des fois, il vaut mieux moins de points
-    que pas de points...").
+    Exams explicitly grade optimisation: a correct but needlessly slow answer earns
+    fewer points than an optimised one.
 
 NEXT: where is the element? Exercise 03 returns positions instead of yes/no.
 '''

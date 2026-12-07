@@ -194,6 +194,11 @@ def test_bonus_count_inversions():
     eq(count_inversions(list(L)), brute)
     big = list(range(20000, 0, -1))
     eq(count_inversions(big), 20000 * 19999 // 2)
+def test_merge_sort_returns_a_new_list_even_for_tiny_lists():
+    for L in ([], [5]):
+        R = merge_sort(L)
+        check(R is not L, "merge_sort must return a NEW list, even when L has 0 or 1 element")
+
 '''
 
 HINTS = [

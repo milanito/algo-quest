@@ -44,9 +44,9 @@ appears when only one row (or column) is left?
 '''
 
 SOLO = r'''
-BONUS  spiral_matrix must be built with the same "boundary" logic; try writing
-spiral_order and spiral_matrix with a SINGLE common walking function that returns
-the list of (row, col) positions in spiral order.
+BONUS  spiral_positions(rows, cols): the list of the (row, col) pairs of a rows x cols grid in
+clockwise spiral order, starting with (0, 0). Once you have it, spiral_order and spiral_matrix
+become two tiny loops: refactor them to use it (one walking function, two jobs).
 '''
 
 ALLOW = []
@@ -74,6 +74,12 @@ def ring_sum(M, k):
     """Sum of ring k (k = 0 is the outer ring) of the square matrix M."""
     # ✏️ YOUR CODE
     raise NotImplementedError("TODO")
+
+
+def spiral_positions(rows, cols):
+    """BONUS: the (row, col) pairs of a rows x cols grid, in clockwise spiral order."""
+    # ✏️ YOUR CODE
+    raise NotImplementedError("TODO")
 '''
 
 SOLUTION = r'''
@@ -82,7 +88,7 @@ from algo_quest import previous
 new_matrix = previous(24, "new_matrix")
 
 
-def _spiral_positions(rows, cols):
+def spiral_positions(rows, cols):
     result = []
     top = 0
     bottom = rows - 1
@@ -108,7 +114,7 @@ def _spiral_positions(rows, cols):
 
 def spiral_order(M):
     result = []
-    P = _spiral_positions(len(M), len(M[0]))
+    P = spiral_positions(len(M), len(M[0]))
     for k in range(len(P)):
         (i, j) = P[k]
         result.append(M[i][j])
@@ -117,7 +123,7 @@ def spiral_order(M):
 
 def spiral_matrix(rows, cols):
     M = new_matrix(rows, cols, 0)
-    P = _spiral_positions(rows, cols)
+    P = spiral_positions(rows, cols)
     for k in range(len(P)):
         (i, j) = P[k]
         M[i][j] = k + 1
@@ -143,6 +149,7 @@ def ring_sum(M, k):
 TESTS = r'''
 spiral_order = fn(EX, "spiral_order")
 spiral_matrix = fn(EX, "spiral_matrix")
+spiral_positions = fn(EX, "spiral_positions")
 ring_sum = fn(EX, "ring_sum")
 
 
@@ -192,6 +199,13 @@ def test_ring_sum():
     eq(ring_sum(M4, 1), 34)
     eq(ring_sum([[3]], 0), 3)
     eq(ring_sum([[1, 2], [3, 4]], 0), 10)
+
+def test_bonus_spiral_positions():
+    eq(spiral_positions(1, 1), [(0, 0)])
+    eq(spiral_positions(2, 3), [(0, 0), (0, 1), (0, 2), (1, 2), (1, 1), (1, 0)])
+    eq(spiral_positions(3, 1), [(0, 0), (1, 0), (2, 0)])
+    eq(len(spiral_positions(5, 4)), 20)
+    eq(spiral_positions(3, 3)[8], (1, 1))
 '''
 
 HINTS = [
@@ -205,33 +219,33 @@ HINTS = [
     Careful with the last ring: if only ONE row remains (top == bottom) the "bottom row
     read backwards" would read the same cells again; same for a single column (left ==
     right). Guard the third and fourth sides with `if top < bottom` / `if left < right`.
-    For spiral_matrix: you can compute the list of positions in spiral order (pairs
-    (i, j)) and write 1, 2, 3... at each position.
+    For spiral_matrix: the same walk, but write 1, 2, 3... into a new matrix (new_matrix)
+    instead of reading the cells.
     ''',
     r'''
-    def _spiral_positions(rows, cols):
+    def spiral_order(M):
         result = []
         top = 0
-        bottom = rows - 1
+        bottom = len(M) - 1
         left = 0
-        right = cols - 1
+        right = len(M[0]) - 1
         while top <= bottom and left <= right:
             for j in range(left, right + 1):
-                result.append((top, j))
+                result.append(M[top][j])
             for i in range(top + 1, bottom + 1):
-                result.append((i, right))
+                result.append(M[i][right])
             if top < bottom:
                 for j in range(right - 1, left - 1, -1):
-                    result.append((bottom, j))
+                    result.append(M[bottom][j])
             if left < right:
                 for i in range(bottom - 1, top, -1):
-                    result.append((i, left))
+                    result.append(M[i][left])
             top = top + 1
             bottom = bottom - 1
             left = left + 1
             right = right - 1
         return result
-    # spiral_order and spiral_matrix are then very short.
+    # spiral_matrix: the same walk, but WRITE 1, 2, 3... into a new matrix instead of reading.
     ''',
 ]
 

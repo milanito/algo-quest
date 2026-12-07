@@ -30,3 +30,9 @@ def ring_sum(M, k):
     """Sum of ring k (k = 0 is the outer ring) of the square matrix M."""
     # ✏️ YOUR CODE
     raise NotImplementedError("TODO")
+
+
+def spiral_positions(rows, cols):
+    """BONUS: the (row, col) pairs of a rows x cols grid, in clockwise spiral order."""
+    # ✏️ YOUR CODE
+    raise NotImplementedError("TODO")

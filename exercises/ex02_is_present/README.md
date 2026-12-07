@@ -33,7 +33,7 @@ False
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 2` warns you if you drift away from the toolbox (it never blocks you).
@@ -42,7 +42,7 @@ False
 
 `count` (exercise 01) answers a bigger question than needed: it tells HOW MANY
 when we only need IF. is_present_slow reuses it; is_present beats it.
-(Later, in Kaprekar's quest, you will need is_present to detect cycles.)
+(Later, in ex 17, the same "have I already seen this?" question will detect cycles.)
 
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 

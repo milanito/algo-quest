@@ -12,7 +12,7 @@ tell me their secrets."
 
 ```text
 Natural numbers only (n >= 0). The digit list has the LEAST significant digit
-FIRST (the units digit is at index 0). No str(), no int(), no // on strings:
+FIRST (the units digit is at index 0). No str() and no int():
 only arithmetic with // and %.
 
   int_to_digits(n)       the digits of n in base 10; 0 gives [0].
@@ -41,7 +41,7 @@ False
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 15` warns you if you drift away from the toolbox (it never blocks you).

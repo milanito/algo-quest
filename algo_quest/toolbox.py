@@ -25,6 +25,42 @@ def _bound_names(tree):
     return names
 
 
+LIST_MAKERS = {"new_list", "new_matrix", "list", "extract"}
+
+
+def _list_names(tree):
+    """Names that clearly hold a list: assigned a list literal / new_list(...) or used with append."""
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign):
+            v = node.value
+            maker = isinstance(v, (ast.List, ast.ListComp)) or (
+                isinstance(v, ast.Call) and isinstance(v.func, ast.Name) and v.func.id in LIST_MAKERS)
+            if maker:
+                for t in node.targets:
+                    if isinstance(t, ast.Name):
+                        names.add(t.id)
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "append":
+            if isinstance(node.func.value, ast.Name):
+                names.add(node.func.value.id)
+    return names
+
+
+def _scope_lists(tree):
+    """id(node) -> the list-like names of the function that contains the node."""
+    scope = {}
+
+    def visit(node, names):
+        for child in ast.iter_child_nodes(node):
+            inner = _list_names(child) if isinstance(child, ast.FunctionDef) else names
+            scope[id(child)] = inner
+            visit(child, inner)
+
+    top = _list_names(tree) if not any(isinstance(n, ast.FunctionDef) for n in tree.body) else set()
+    visit(tree, top)
+    return scope
+
+
 def check_source(source, extra_allowed=()):
     """Returns a list of (line, message)."""
     try:
@@ -33,12 +69,18 @@ def check_source(source, extra_allowed=()):
         return []
     allowed = ALLOWED_CALLS | set(extra_allowed)
     bound = _bound_names(tree)
+    scope = _scope_lists(tree)
     problems = []
+    current = {"lists": set()}
+
+    def is_list(o):
+        return isinstance(o, LIST_LIKE) or (isinstance(o, ast.Name) and o.id in current["lists"])
 
     def add(node, msg):
         problems.append((getattr(node, "lineno", 0), msg))
 
     for node in ast.walk(tree):
+        current["lists"] = scope.get(id(node), set())
         if isinstance(node, ast.Import):
             add(node, "import is not allowed in the exam")
         elif isinstance(node, ast.ImportFrom):
@@ -61,18 +103,24 @@ def check_source(source, extra_allowed=()):
         elif isinstance(node, ast.Compare):
             for op, right in zip(node.ops, node.comparators):
                 if isinstance(op, (ast.In, ast.NotIn)):
-                    add(node, "`in` on a list/string is not allowed: write the search loop yourself")
+                    fine = isinstance(right, ast.Tuple) or (
+                        isinstance(right, ast.Call) and isinstance(right.func, ast.Name) and right.func.id == "range")
+                    if not fine:
+                        add(node, "`in` on a list/string is not allowed: write the search loop yourself")
             operands = [node.left] + list(node.comparators)
-            if any(isinstance(o, ast.List) for o in operands) and any(
+            if sum(1 for o in operands if is_list(o) and not isinstance(o, ast.Tuple)) >= 1 and any(
                 isinstance(op, (ast.Eq, ast.NotEq)) for op in node.ops
-            ):
+            ) and sum(1 for o in operands if is_list(o) and not isinstance(o, ast.Tuple)) >= (
+                    1 if any(isinstance(o, ast.List) for o in operands) else 2):
                 add(node, "comparing lists with ==/!= is not allowed")
         elif isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Mult)):
-            if isinstance(node.left, LIST_LIKE) or isinstance(node.right, LIST_LIKE):
+            if is_list(node.left) or is_list(node.right):
                 add(node, "operators (+, *) on lists are not allowed")
         elif isinstance(node, ast.AugAssign) and isinstance(node.op, (ast.Add, ast.Mult)):
-            if isinstance(node.value, LIST_LIKE):
+            if is_list(node.value) or (isinstance(node.target, ast.Name) and node.target.id in current["lists"]):
                 add(node, "operators (+=, *=) on lists are not allowed")
+        elif isinstance(node, ast.Starred):
+            add(node, "unpacking with * is not part of the course toolbox")
         elif isinstance(node, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
             add(node, "comprehensions are not allowed (write the loop)")
         elif isinstance(node, (ast.Lambda, ast.Dict, ast.Set)):

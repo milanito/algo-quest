@@ -12,7 +12,7 @@ specific number — without visiting the whole hall.
 
 ```text
 M is a matrix whose rows are sorted increasingly (left to right) AND whose columns are
-sorted increasingly (top to bottom). Values may repeat. Write:
+sorted increasingly (top to bottom). Values may repeat. M has at least 1 row and 1 column. Write:
 
   search_rows(M, x)     True if x is in M, using binary_search (ex 20) on every row.
                         (The "good" solution: about rows x log2(cols) reads.)
@@ -39,7 +39,7 @@ False
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 28` warns you if you drift away from the toolbox (it never blocks you).

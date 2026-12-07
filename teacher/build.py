@@ -128,7 +128,7 @@ def readme_md(m):
     extra = getattr(m, "RULES", "").strip()
     rules = [
         "- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception(\"...\")`, `print`"
-        + (", `ord`, `chr`" if ("ord" in getattr(m, "ALLOW", []) or "chr" in getattr(m, "ALLOW", [])) else "") + ".",
+        + ", `ord`, `chr`, `abs`.",
         "- Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,",
         "  comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.",
         "  `python algo.py test %d` warns you if you drift away from the toolbox (it never blocks you)." % n,
@@ -183,6 +183,14 @@ def main():
     for m in mods:
         assert func_names(m.STARTER) == func_names(m.SOLUTION), "ex%02d: starter/solution functions differ: %s vs %s" % (
             m.ID, sorted(func_names(m.STARTER)), sorted(func_names(m.SOLUTION)))
+        names = func_names(m.STARTER)
+        bonus = re.search(r"BONUS\s+(\w+)\(", m.SOLO)
+        if bonus:
+            assert bonus.group(1) in names, "ex%02d: SOLO names %s() which is not in the starter" % (m.ID, bonus.group(1))
+        for line in m.MISSION.split("\n"):
+            mo = re.match(r"^\s{0,4}(\w+)\(\w*(?:, ?\w+)*\)\s{2,}", line)
+            if mo:
+                assert mo.group(1) in names or mo.group(1) in ("ord", "chr"), "ex%02d: MISSION names %s() which is not in the starter" % (m.ID, mo.group(1))
         assert len(m.HINTS) == 3, "ex%02d needs exactly 3 hints" % m.ID
         fname = "ex%02d_%s.py" % (m.ID, m.SLUG)
         starter = short_header(m) + "\n" + m.STARTER.strip("\n") + "\n"
@@ -194,7 +202,8 @@ def main():
             '"""Tests for exercise %02d - %s.\n\nRun them with:  python algo.py test %d\n"""\n'
             "import pytest  # noqa: F401\n"
             "from algo_quest.testkit import (  # noqa: F401\n"
-            "    fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,\n)\n\n"
+            "    fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,\n"
+            "    calls_in, creates_list, pops_with_argument, loops_over,\n)\n\n"
             "EX = %d\n\n\n" % (m.ID, m.TITLE, m.ID, m.ID)
         )
         (ROOT / "tests" / ("test_ex%02d.py" % m.ID)).write_text(header + m.TESTS.strip("\n") + "\n", encoding="utf-8")

@@ -11,7 +11,7 @@ specific number — without visiting the whole hall.
 
 MISSION = r'''
 M is a matrix whose rows are sorted increasingly (left to right) AND whose columns are
-sorted increasingly (top to bottom). Values may repeat. Write:
+sorted increasingly (top to bottom). Values may repeat. M has at least 1 row and 1 column. Write:
 
   search_rows(M, x)     True if x is in M, using binary_search (ex 20) on every row.
                         (The "good" solution: about rows x log2(cols) reads.)
@@ -228,6 +228,13 @@ def test_bonus_kth_in_matrix():
     flat = sorted(v for row in M for v in row)
     for k in range(1, 17):
         eq(kth_in_matrix(M, k), flat[k - 1])
+def test_search_rows_uses_binary_search_on_each_row():
+    rows, cols = 8, 4096
+    G = [Spy([i + j for j in range(cols)]) for i in range(rows)]
+    eq(search_rows(G, 10 ** 9), False)
+    total = sum(r.reads for r in G)
+    fits(total, rows * (2 * 13 + 6), "cells read (about log2(cols) per row)")
+
 '''
 
 HINTS = [

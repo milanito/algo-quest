@@ -152,6 +152,10 @@ def test_bonus_palindrome_stops_early_and_keeps_list():
     eq(is_palindrome(L), False)
     fits(L.reads, 6, "list elements read")
     check(L.writes == 0, "is_palindrome must not modify the list")
+def test_no_other_list_is_created():
+    check(not creates_list(EX, "reverse"),
+          "reverse must work IN PLACE: no [] / append / new list is allowed inside it")
+
 '''
 
 HINTS = [

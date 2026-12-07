@@ -3,7 +3,7 @@ from algo_quest import previous
 new_matrix = previous(24, "new_matrix")
 
 
-def _spiral_positions(rows, cols):
+def spiral_positions(rows, cols):
     result = []
     top = 0
     bottom = rows - 1
@@ -29,7 +29,7 @@ def _spiral_positions(rows, cols):
 
 def spiral_order(M):
     result = []
-    P = _spiral_positions(len(M), len(M[0]))
+    P = spiral_positions(len(M), len(M[0]))
     for k in range(len(P)):
         (i, j) = P[k]
         result.append(M[i][j])
@@ -38,7 +38,7 @@ def spiral_order(M):
 
 def spiral_matrix(rows, cols):
     M = new_matrix(rows, cols, 0)
-    P = _spiral_positions(rows, cols)
+    P = spiral_positions(rows, cols)
     for k in range(len(P)):
         (i, j) = P[k]
         M[i][j] = k + 1

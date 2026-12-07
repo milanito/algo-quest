@@ -16,7 +16,8 @@ until it reaches 1 (the sequence includes both n and the final 1).
 
   hailstone(n)          the list of the whole sequence.
   hailstone_length(n)   how many numbers it contains (without building a list).
-  hailstone_peak(n)     the highest value reached. Reuse min_max_positions (ex 04)
+  hailstone_peak(n)     the highest value reached. Reuse min_max_positions (ex 04: it
+                        returns the pair (position of the min, position of the max))
                         on the list from hailstone.
   longest_hailstone(N)  the starting number in [1, N] with the longest sequence
                         (the smallest one on a tie).
@@ -49,7 +50,9 @@ a termination proof?
 
 SOLO = r'''
 BONUS  steps_to_reach(n, target): number of steps before the sequence of n first
-hits `target`, or -1 if it never does (stop as soon as you reach 1).
+hits `target`, or -1 if it never does (stop as soon as you reach 1, but a target
+of 1 IS reachable). Examples: steps_to_reach(6, 16) is 4, steps_to_reach(6, 6) is 0,
+steps_to_reach(6, 1) is 8, steps_to_reach(6, 7) is -1.
 '''
 
 ALLOW = []
@@ -171,7 +174,7 @@ def test_length():
     eq(hailstone_length(27), 112)
 
 
-def test_length_does_not_need_a_list():
+def test_length_of_a_very_long_sequence():
     eq(hailstone_length(837799), 525)
 
 
@@ -194,6 +197,16 @@ def test_bonus_steps_to_reach():
     eq(steps_to_reach(6, 6), 0)
     eq(steps_to_reach(6, 1), 8)
     eq(steps_to_reach(6, 7), -1)
+def test_hailstone_length_builds_no_list():
+    check(not creates_list(EX, "hailstone_length"),
+          "hailstone_length must use a counter, not a list: no [] / append allowed inside it")
+
+
+def test_longest_ties_and_bounds():
+    eq(longest_hailstone(19), 18)   # 18 and 19 both have 21 terms: the smallest start wins
+    eq(longest_hailstone(7), 7)     # N itself must be tried
+    eq(longest_hailstone(9), 9)
+
 '''
 
 HINTS = [

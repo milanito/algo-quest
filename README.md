@@ -100,7 +100,8 @@ team session and for studying alone afterwards.
 
 The quest rises slowly; you may not notice how high you are until you look back.
 Exercises 00–07 are the warm-up (lists), 08–11 patterns, 12–14 counting, 15–17 numbers,
-18–23 sorting, 24–29 matrices, 30–36 the Forbidden Wing. In 2 hours expect to reach
+18–19 sorting by hand, 20–23 the fast corridor (binary search, merge, quicksort),
+24–29 matrices, 30–36 the Forbidden Wing. In 2 hours expect to reach
 about exercise 10–14 in a team; in 3 hours maybe 18–20. The rest is for home.
 
 **Don't read the solutions first.** Use `hint` (it gives one tip at a time), then

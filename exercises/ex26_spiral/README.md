@@ -35,7 +35,7 @@ M is a rectangular matrix with at least 1 row and 1 column. Write:
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 26` warns you if you drift away from the toolbox (it never blocks you).
@@ -55,9 +55,9 @@ appears when only one row (or column) is left?
 
 ## 🎒 Solo corner — on your own, at home, after the debrief
 
-BONUS  spiral_matrix must be built with the same "boundary" logic; try writing
-spiral_order and spiral_matrix with a SINGLE common walking function that returns
-the list of (row, col) positions in spiral order.
+BONUS  spiral_positions(rows, cols): the list of the (row, col) pairs of a rows x cols grid in
+clockwise spiral order, starting with (0, 0). Once you have it, spiral_order and spiral_matrix
+become two tiny loops: refactor them to use it (one walking function, two jobs).
 
 ---
 

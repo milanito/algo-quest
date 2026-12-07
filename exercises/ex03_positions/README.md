@@ -35,7 +35,7 @@ Write two functions on a list L (never modified):
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 3` warns you if you drift away from the toolbox (it never blocks you).
@@ -44,7 +44,7 @@ Write two functions on a list L (never modified):
 
 Exercise 02 said "yes or no". Exercise 03 says "where". Look: is_present(x, L)
 is simply   first_index(x, L) != -1.   The same loop, a richer answer.
-You will reuse first_index in Chapter 7 to search matrices row by row.
+The same "first position where something happens" idea comes back in binary search (ex 20).
 
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 

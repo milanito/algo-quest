@@ -17,7 +17,7 @@ Write:
                       containing all elements of A and B. A and B are not modified.
                       Exactly len(A) + len(B) appends, and every element of A and
                       B is compared a limited number of times (no re-sorting!).
-  merge_unique(A, B)  same, but a value present in both lists (or repeated) is kept
+  merge_unique(A, B)  same, but a value present in both lists is kept
                       only ONCE in the result. A and B have no duplicates inside.
   common(A, B)        the sorted list of values present in BOTH lists
                       (A and B sorted, no duplicates inside).
@@ -38,7 +38,7 @@ Write:
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 21` warns you if you drift away from the toolbox (it never blocks you).

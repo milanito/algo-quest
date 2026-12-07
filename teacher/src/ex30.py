@@ -14,8 +14,8 @@ G is a rectangular grid of 0 (water) and 1 (land). Two land cells belong to the 
 island if you can go from one to the other by moving UP, DOWN, LEFT or RIGHT (not
 diagonally) on land cells. Write (reuse new_matrix, ex 24):
 
-  island_size(G, i, j)   the size of the island containing the land cell (i, j).
-                         G must be unchanged when you return.
+  island_size(G, i, j)   the size of the island containing the cell (i, j) (0 if (i, j) is
+                         water). G must be unchanged when you return.
   count_islands(G)       the number of islands. G must be unchanged when you return.
   biggest_island(G)      the size of the largest island (0 if there is no land).
 
@@ -52,7 +52,8 @@ when you push it, or when you pop it? Discuss what goes wrong with the other cho
 
 SOLO = r'''
 BONUS  shortest_path(G, start, goal): the minimum number of moves between two land
-cells (4 directions), or -1 if impossible. Replace the stack by a QUEUE (take the
+cells (4 directions), or -1 if impossible (also -1 if start or goal is water;
+start == goal on land gives 0). Replace the stack by a QUEUE (take the
 FIRST element with an index, not pop()!): breadth-first search.
 '''
 
@@ -105,13 +106,15 @@ def _explore(G, seen, i, j):
         for (da, db) in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
             x = a + da
             y = b + db
-            if 0 <= x < len(G) and 0 <= y < len(G[0]) and G[x][y] == 1 and not seen[x][y]:
+            if x >= 0 and x < len(G) and y >= 0 and y < len(G[0]) and G[x][y] == 1 and not seen[x][y]:
                 seen[x][y] = True
                 stack.append((x, y))
     return size
 
 
 def island_size(G, i, j):
+    if G[i][j] == 0:
+        return 0
     seen = new_matrix(len(G), len(G[0]), False)
     return _explore(G, seen, i, j)
 
@@ -140,6 +143,8 @@ def biggest_island(G):
 
 
 def shortest_path(G, start, goal):
+    if G[start[0]][start[1]] == 0 or G[goal[0]][goal[1]] == 0:
+        return -1
     dist = new_matrix(len(G), len(G[0]), -1)
     queue = [start]
     dist[start[0]][start[1]] = 0
@@ -152,7 +157,7 @@ def shortest_path(G, start, goal):
         for (da, db) in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
             x = a + da
             y = b + db
-            if 0 <= x < len(G) and 0 <= y < len(G[0]) and G[x][y] == 1 and dist[x][y] == -1:
+            if x >= 0 and x < len(G) and y >= 0 and y < len(G[0]) and G[x][y] == 1 and dist[x][y] == -1:
                 dist[x][y] = dist[a][b] + 1
                 queue.append((x, y))
     return -1
@@ -202,6 +207,7 @@ def test_island_size():
     eq(island_size(copy(G), 1, 1), 3)
     eq(island_size(copy(G), 1, 3), 3)
     eq(island_size(copy(G), 3, 0), 1)
+    eq(island_size(copy(G), 0, 3), 0)   # water
 
 
 def test_diagonal_is_not_connected():
@@ -265,6 +271,8 @@ def test_bonus_shortest_path():
     eq(shortest_path(copy(M), (0, 0), (2, 0)), 6)
     eq(shortest_path(copy(M), (0, 0), (0, 0)), 0)
     eq(shortest_path(copy(G), (0, 0), (3, 0)), -1)
+    eq(shortest_path(copy(G), (0, 0), (0, 3)), -1)   # goal is water
+    eq(shortest_path(copy(G), (0, 3), (0, 0)), -1)   # start is water
 '''
 
 HINTS = [
@@ -292,7 +300,7 @@ HINTS = [
             for (da, db) in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
                 x = a + da
                 y = b + db
-                if 0 <= x < len(G) and 0 <= y < len(G[0]) and G[x][y] == 1 and not seen[x][y]:
+                if x >= 0 and x < len(G) and y >= 0 and y < len(G[0]) and G[x][y] == 1 and not seen[x][y]:
                     seen[x][y] = True
                     stack.append((x, y))
         return size

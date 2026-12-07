@@ -18,7 +18,7 @@ A and B are two sorted lists (increasing, duplicates allowed, either may be empt
                           For an odd total both are the same middle value; for an even
                           total they are the two middle values. Raise Exception("no elements")
                           if both lists are empty.
-  kth_of_two(A, B, k)     the element of rank k (k = 0 is the smallest) of the union,
+  kth_of_two(A, B, k)     the element of rank k (k = 0 is the smallest, 0 <= k < len(A) + len(B)) of the union,
                           WITHOUT building it: at most about 4 x log2(len(A) + len(B)) + 20
                           reads of A and B in total (a Spy is watching!).
   median_two(A, B)        the same pair as median_slow, using kth_of_two twice.
@@ -168,7 +168,8 @@ def test_median_slow_examples():
 
 
 def test_median_slow_empty_raises():
-    raises(median_slow, [], [])
+    e = raises(median_slow, [], [])
+    check(str(e) == "no elements", 'the message must be exactly "no elements", you wrote %r' % str(e))
 
 
 def test_median_slow_keeps_inputs():
@@ -251,7 +252,8 @@ def test_median_two_random_against_reference():
 
 
 def test_median_two_empty_raises():
-    raises(median_two, [], [])
+    e = raises(median_two, [], [])
+    check(str(e) == "no elements", 'the message must be exactly "no elements", you wrote %r' % str(e))
 
 
 def test_median_two_huge():
@@ -267,7 +269,8 @@ def test_bonus_percentile():
     eq(percentile_two(A, B, 0), 1)
     eq(percentile_two(A, B, 100), 8)
     eq(percentile_two(A, B, 50), 4)
-    raises(percentile_two, [], [], 50)
+    e = raises(percentile_two, [], [], 50)
+    check(str(e) == "no elements", 'the message must be exactly "no elements", you wrote %r' % str(e))
 '''
 
 HINTS = [

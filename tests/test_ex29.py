@@ -5,6 +5,7 @@ Run them with:  python algo.py test 29
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 29
@@ -92,4 +93,6 @@ def test_is_stable():
 def test_bonus_period():
     eq(period(BLINK_H, 5), 2)
     eq(period(BLOCK, 5), 1)
+    eq(period(BLINK_H, 2), 2)
+    eq(period(BLINK_H, 1), 0)
     eq(period([[1, 0], [0, 0]], 5), 0)

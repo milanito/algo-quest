@@ -34,7 +34,7 @@ EXAMPLES = r'''
 
 LINK = r'''
 `swap` is the most important tool of the next 20 exercises: reverse (07),
-deleting/inserting in sorted lists (18-19), selection sort (23), bubble sort (25)...
+insertion sort (18), selection sort (19), partition (23)...
 Write it once, write it well. (Remember the temp-variable trick: you cannot
 overwrite L[i] before you saved it!)
 '''
@@ -205,8 +205,8 @@ DEBRIEF = r'''
 WHAT YOU PRACTISED
   • IN PLACE functions: they change the list you gave them and return None.
     Lists are shared, not copied: the caller sees your changes. (An exam wording
-    to remember: "la liste en paramètre est modifiée, aucune autre liste ne doit
-    être créée" — Info-sup 2016.)
+    to remember: "the list given as a parameter is modified, no other list may be
+    created" — Info-sup 2016.)
   • The TEMPORARY VARIABLE trick to exchange two values.
   • Looping over POSITIONS (not values): to assign, you need L[i] on the left of =.
     `for e in L: e = y` would change nothing.

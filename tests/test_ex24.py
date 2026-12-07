@@ -5,6 +5,7 @@ Run them with:  python algo.py test 24
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 24
@@ -62,6 +63,8 @@ def test_is_symmetric():
     eq(is_symmetric([[1, 2], [2, 5]]), True)
     eq(is_symmetric([[1, 2], [3, 5]]), False)
     eq(is_symmetric([[7]]), True)
+    eq(is_symmetric([[1, 2, 3], [2, 5, 6]]), False)
+    eq(is_symmetric([[1, 2], [2, 5], [3, 6]]), False)
     eq(is_symmetric([[1, 2, 3], [4, 5, 6]]), False)
     eq(is_symmetric([[1, 2, 3], [2, 5, 6], [3, 6, 9]]), True)
     eq(is_symmetric(identity(5)), True)

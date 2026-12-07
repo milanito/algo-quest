@@ -41,7 +41,7 @@ LINK = r'''
 Your histogram from exercise 12 does the heavy lifting (size 256 this time). To
 use it you must first turn the characters into integers: a small translation step
 with ord. And min_max_positions from exercise 04 would find the champion...
-(but careful about the tie rule!).
+(min_max_positions returns the FIRST maximum, which is exactly the smallest code on a tie).
 '''
 
 TEAM = r'''
@@ -185,7 +185,8 @@ def test_single_character():
 
 
 def test_most_frequent_of_empty_text_raises():
-    raises(most_frequent_char, "")
+    e = raises(most_frequent_char, "")
+    check(str(e) == "empty text", 'the message must be exactly "empty text", you wrote %r' % str(e))
 
 
 def test_long_text():

@@ -10,7 +10,8 @@ possible banner between the towers. Two problems, one skyline, a very clever ide
 '''
 
 MISSION = r'''
-H is a list of heights (integers >= 0), each tower has width 1.
+H is a list of heights (integers >= 0), each tower has width 1. H may be empty (the answer is 0
+for both functions).
 
   trapped_water(H)    after the rain, how many units of water stay between the towers?
                       The water above a tower is limited by the highest tower on its left
@@ -93,13 +94,18 @@ def trapped_water(H):
     left = new_list(n, 0)
     left[0] = H[0]
     for i in range(1, n):
-        left[i] = H[i] if H[i] > left[i - 1] else left[i - 1]
+        if H[i] > left[i - 1]:
+            left[i] = H[i]
+        else:
+            left[i] = left[i - 1]
     right_best = 0
     total = 0
     for i in range(n - 1, -1, -1):
         if H[i] > right_best:
             right_best = H[i]
-        limit = left[i] if left[i] < right_best else right_best
+        limit = right_best
+        if left[i] < right_best:
+            limit = left[i]
         total = total + limit - H[i]
     return total
 
@@ -108,7 +114,9 @@ def largest_banner(H):
     best = 0
     stack = []
     for i in range(len(H) + 1):
-        h = H[i] if i < len(H) else 0
+        h = 0
+        if i < len(H):
+            h = H[i]
         while len(stack) > 0 and H[stack[len(stack) - 1]] >= h:
             height = H[stack.pop()]
             if len(stack) == 0:
@@ -260,7 +268,9 @@ HINTS = [
         best = 0
         stack = []
         for i in range(len(H) + 1):
-            h = H[i] if i < len(H) else 0
+            h = 0
+            if i < len(H):
+                h = H[i]
             while len(stack) > 0 and H[stack[len(stack) - 1]] >= h:
                 height = H[stack.pop()]
                 if len(stack) == 0:

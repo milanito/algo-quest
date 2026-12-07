@@ -51,6 +51,8 @@ left at the end, if a majority exists?
 SOLO = r'''
 BONUS  max_run_bounds(L): the pair (start, end) of indexes (end included) of the first
 run that has the maximum sum (smallest start, then smallest end on ties).
+Careful: a run whose sum is exactly 0 can still be extended to the left of a bigger
+start, so [0, 5] gives (0, 1), not (1, 1).
 '''
 
 ALLOW = []
@@ -139,7 +141,7 @@ def max_run_bounds(L):
     ending_here = L[0]
     start = 0
     for i in range(1, len(L)):
-        if ending_here > 0:
+        if ending_here >= 0:
             ending_here = ending_here + L[i]
         else:
             ending_here = L[i]
@@ -260,6 +262,10 @@ def test_bonus_bounds():
     eq(max_run_bounds([-5, -2, -9]), (1, 1))
     eq(max_run_bounds([5]), (0, 0))
     eq(max_run_bounds([1, -1, 1]), (0, 0))
+    eq(max_run_bounds([0, 5]), (0, 1))
+    eq(max_run_bounds([0, 0]), (0, 0))
+    eq(max_run_bounds([3, -3, 3]), (0, 0))
+    eq(max_run_bounds([-1, 0, 0, 5, -9]), (1, 3))
 '''
 
 HINTS = [

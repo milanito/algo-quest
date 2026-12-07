@@ -225,6 +225,15 @@ def test_bonus_kth_smallest():
         L = [rnd.randint(0, 30) for _ in range(rnd.randint(1, 30))]
         k = rnd.randint(0, len(L) - 1)
         eq(kth_smallest(list(L), k), sorted(L)[k])
+def test_bonus_kth_smallest_does_not_sort_everything():
+    import random as _r
+    n = 6000
+    values = list(range(n))
+    _r.Random(1).shuffle(values)
+    L, c = counted(values)
+    eq(kth_smallest(L, n // 2), n // 2)
+    fits(c.n, 12 * n, "comparisons (sorting everything would need about 20 n)")
+
 '''
 
 HINTS = [
