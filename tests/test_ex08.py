@@ -25,12 +25,12 @@ CASES = [
 ]
 
 
-@pytest.mark.parametrize("L,expected", CASES)
+@pytest.mark.parametrize("L,expected", CASES, ids=str)
 def test_monotonous_examples(L, expected):
     eq(monotonous(list(L)), expected)
 
 
-@pytest.mark.parametrize("L,expected", CASES)
+@pytest.mark.parametrize("L,expected", CASES, ids=str)
 def test_v1_gives_the_same_answers(L, expected):
     eq(monotonous_v1(list(L)), expected)
 

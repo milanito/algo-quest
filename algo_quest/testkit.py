@@ -127,9 +127,12 @@ def fits(value, limit, what, advice=None):
 
 def unchanged(original_copy, L, what="input list"):
     if list(L) != list(original_copy):
+        hint = ""
+        if len(L) < len(original_copy):
+            hint = "\n   (the list got SHORTER: did you pop(0) / pop() elements out of it? Read it with indices instead of consuming it.)"
         raise AssertionError(
-            "%s\n   your function modified the %s!\n   before : %s\n   after  : %s"
-            % (_LAST["call"], what, short(original_copy, 90), short(list(L), 90))
+            "%s\n   your function modified the %s!\n   before : %s\n   after  : %s%s"
+            % (_LAST["call"], what, short(original_copy, 90), short(list(L), 90), hint)
         )
 
 

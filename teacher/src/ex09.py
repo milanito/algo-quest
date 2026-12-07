@@ -133,7 +133,7 @@ fibonacci_list = fn(EX, "fibonacci_list")
     ([1, 2, 3, 5], 0),
     ([0, 5, 10, 15, 21], 0),
     ([4, 4, 5], 0),
-])
+], ids=str)
 def test_arithmetic(L, ratio):
     eq(arithmetic(L), ratio)
 
@@ -152,7 +152,7 @@ def test_arithmetic_stops_at_first_difference():
     ([1, 1, 2, 3, 6], False),
     ([2, 3, 5, 8, 13, 21, 35], False),
     ([0, 0, 0, 0], True),
-])
+], ids=str)
 def test_check_lucas(L, expected):
     eq(check_lucas(L), expected)
 

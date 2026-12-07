@@ -59,6 +59,7 @@ with ord. And min_max_positions from exercise 04 would find the champion...
 **Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
 
 - `histogram(L, size)` (exercise 12): H[v] = number of occurrences of v in L (0 <= v < size). One pass over L.
+- `min_max_positions(L)` (exercise 04): (position of the first minimum, position of the first maximum). Raise Exception("empty list") if L is empty.
 
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 

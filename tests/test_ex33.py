@@ -70,5 +70,5 @@ def test_hardest():
 def test_bonus_histogram():
     H = kaprekar_histogram()
     eq(len(H), 8)
-    eq(H[0], 1)
-    eq(sum(H), 9990)
+    eq(H[0], 1, what="H[0]")
+    eq(sum(H), 9990, what="sum of H")

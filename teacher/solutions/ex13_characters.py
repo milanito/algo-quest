@@ -1,6 +1,7 @@
 from algo_quest import previous
 
 histogram = previous(12, "histogram")
+min_max_positions = previous(4, "min_max_positions")
 
 
 def char_histogram(text):

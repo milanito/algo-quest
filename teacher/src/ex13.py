@@ -63,6 +63,7 @@ from algo_quest import previous
 
 # 🔗 your `histogram` from exercise 12
 histogram = previous(12, "histogram")
+min_max_positions = previous(4, "min_max_positions")
 
 
 def char_histogram(text):
@@ -93,6 +94,7 @@ SOLUTION = r'''
 from algo_quest import previous
 
 histogram = previous(12, "histogram")
+min_max_positions = previous(4, "min_max_positions")
 
 
 def char_histogram(text):

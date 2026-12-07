@@ -57,6 +57,13 @@ for ex in vault.ids():
     for line, msg in toolbox.check_source(vault.entry(ex)["solution"]):
         errors.append("ex%02d reference solution, line %d: toolbox warning: %s" % (ex, line, msg))
 
+# 6. vault texts keep their indentation (hint / debrief / solution printed by algo.py)
+import textwrap  # noqa: E402
+for ex in vault.ids():
+    for k, h in enumerate(vault.entry(ex)["hints"]):
+        if textwrap.dedent(h) != h or h != h.strip("\n").rstrip():
+            errors.append("ex%02d hint %d is not dedented/trimmed" % (ex, k + 1))
+
 print("%d problem(s)" % len(errors))
 for e in errors:
     print(" -", e)
