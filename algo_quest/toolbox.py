@@ -17,9 +17,6 @@ def _bound_names(tree):
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
             names.add(node.name)
-            if isinstance(node, ast.FunctionDef):
-                for a in node.args.args + node.args.kwonlyargs:
-                    names.add(a.arg)
         elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
             names.add(node.id)
     return names
@@ -107,6 +104,8 @@ def check_source(source, extra_allowed=()):
                         isinstance(right, ast.Call) and isinstance(right.func, ast.Name) and right.func.id == "range")
                     if not fine:
                         add(node, "`in` on a list/string is not allowed: write the search loop yourself")
+            if len(node.ops) > 1:
+                add(node, "chained comparison (a < b < c) is not in the toolbox: use `and`")
             operands = [node.left] + list(node.comparators)
             if sum(1 for o in operands if is_list(o) and not isinstance(o, ast.Tuple)) >= 1 and any(
                 isinstance(op, (ast.Eq, ast.NotEq)) for op in node.ops
@@ -119,6 +118,8 @@ def check_source(source, extra_allowed=()):
         elif isinstance(node, ast.AugAssign) and isinstance(node.op, (ast.Add, ast.Mult)):
             if is_list(node.value) or (isinstance(node.target, ast.Name) and node.target.id in current["lists"]):
                 add(node, "operators (+=, *=) on lists are not allowed")
+        elif isinstance(node, ast.IfExp):
+            add(node, "the one-line `a if c else b` is not in the toolbox: write a normal if / else")
         elif isinstance(node, ast.Starred):
             add(node, "unpacking with * is not part of the course toolbox")
         elif isinstance(node, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):

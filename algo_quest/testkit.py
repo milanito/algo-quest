@@ -142,6 +142,9 @@ def _function_node(ex, name):
         source = progress.exercise_file(ex).read_text(encoding="utf-8")
     for node in ast.parse(source).body:
         if isinstance(node, ast.FunctionDef) and node.name == name:
+            if "NotImplementedError" in ast.dump(node):
+                # nothing to inspect yet: stay red, exactly like the other tests of an untouched file
+                pytest.fail("TODO: `%s` is not written yet." % name, pytrace=False)
             return node
     raise AssertionError("function `%s` not found in the exercise file" % name)
 
