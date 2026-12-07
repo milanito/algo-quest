@@ -46,6 +46,7 @@ Write (using histogram from ex 12 and min_max_positions from ex 04):
 ## 🔗 Link with what you already built
 
 Two earlier bricks meet here: histogram (ex 12) tells how many of each value, and
+counting_sort(L, size) needs size = biggest value + 1 (values in [0, size-1]).
 min_max_positions (ex 04: it returns the PAIR (position of the min, position of the max)) finds the largest value so that sort_naturals can size
 its table. The exam asked to read and explain this exact algorithm (Info-sup
 2019 "What is it?", Info-sup 2023 "mystery") — now you build it yourself.

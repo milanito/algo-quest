@@ -177,6 +177,11 @@ def test_bonus_count_shifts():
     L = [2, 4, 1, 3]
     eq(insertion_sort_count(L), 3)
     eq(L, [1, 2, 3, 4], what="list after")
+
+def test_no_library_sort():
+    for name in ("insert_sorted", "insertion_sort", "insertion_sort_count"):
+        bad = calls_in(EX, name) & {"sorted", "sort", "min", "max"}
+        check(not bad, "%s must not call %s(): the whole point is to write the sort yourself" % (name, sorted(bad)[0] if bad else ""))
 '''
 
 HINTS = [

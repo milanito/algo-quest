@@ -33,6 +33,7 @@ EXAMPLES = r'''
 
 LINK = r'''
 Two earlier bricks meet here: histogram (ex 12) tells how many of each value, and
+counting_sort(L, size) needs size = biggest value + 1 (values in [0, size-1]).
 min_max_positions (ex 04: it returns the PAIR (position of the min, position of the max)) finds the largest value so that sort_naturals can size
 its table. The exam asked to read and explain this exact algorithm (Info-sup
 2019 "What is it?", Info-sup 2023 "mystery") — now you build it yourself.
@@ -178,6 +179,11 @@ def test_bonus_sort_integers():
     rnd = random.Random(3)
     L = [rnd.randint(-50, 50) for _ in range(200)]
     eq(sort_integers(list(L)), sorted(L))
+
+def test_no_library_sort():
+    for name in ("counting_sort", "sort_naturals", "sort_integers"):
+        bad = calls_in(EX, name) & {"sorted", "sort", "min", "max"}
+        check(not bad, "%s must not call %s(): the whole point is to write the sort yourself" % (name, sorted(bad)[0] if bad else ""))
 '''
 
 HINTS = [

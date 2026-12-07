@@ -86,5 +86,11 @@ def use_hint(ex, level):
     _save(data)
 
 
+def reset_hints(ex):
+    data = _load()
+    data["hints"].pop(str(int(ex)), None)
+    _save(data)
+
+
 def passed_count():
     return sum(1 for k in _load()["passed"] if passed_clean(int(k)))

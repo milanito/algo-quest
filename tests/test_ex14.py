@@ -74,3 +74,8 @@ def test_bonus_sort_integers():
     rnd = random.Random(3)
     L = [rnd.randint(-50, 50) for _ in range(200)]
     eq(sort_integers(list(L)), sorted(L))
+
+def test_no_library_sort():
+    for name in ("counting_sort", "sort_naturals", "sort_integers"):
+        bad = calls_in(EX, name) & {"sorted", "sort", "min", "max"}
+        check(not bad, "%s must not call %s(): the whole point is to write the sort yourself" % (name, sorted(bad)[0] if bad else ""))
