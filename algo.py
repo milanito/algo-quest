@@ -197,7 +197,7 @@ def run_one(ex, extra=(), show_all=False):
                 print("       " + dim(t["message"]))
     nr_req = [t for t in notrun if not t["bonus"]]
     if nr_req:
-        print("  %s %d more test%s (of the %d above) not run because of the timeout: too slow, or an infinite loop." % (yellow("⏭"), len(nr_req), "s" if len(nr_req) > 1 else "", len(required)))
+        print("  %s %d other test%s skipped because of the timeout (too slow, or an infinite loop). Once fixed, or to run just some of them: python algo.py test %d -k name" % (yellow("⏭"), len(nr_req), "s were" if len(nr_req) > 1 else " was", ex))
     elif notrun:
         print(dim("  (bonus tests not run because of the timeout)"))
     bonus = [t for t in bonus if t not in notrun]
@@ -215,19 +215,23 @@ def run_one(ex, extra=(), show_all=False):
                     print("  %s %s  %s" % (yellow("··"), label, dim("(not passing yet)")))
                     print(textwrap.indent(msg, "       "))
 
-    npass = sum(1 for t in required if t["outcome"] == "passed")
+    groups = {}
+    for t in required:
+        groups.setdefault(t["name"].split("[")[0], []).append(t["outcome"] == "passed")
+    npass = sum(1 for g in groups.values() if all(g))
+    ntotal = len(groups)
     print()
     if filtered:
-        print(yellow("  Filtered run: %d/%d selected tests pass (not counted: run `python algo.py test %d` without a filter to validate)." % (npass, len(required), ex)))
+        print(yellow("  Filtered run: %d/%d selected tests pass (not counted: run `python algo.py test %d` without a filter to validate)." % (npass, ntotal, ex)))
         return False
     if ok:
-        print(green(bold("  🎉 EXERCISE %02d COMPLETE!  (%d/%d)" % (ex, npass, len(required)))))
+        print(green(bold("  🎉 EXERCISE %02d COMPLETE!  (%d/%d)" % (ex, npass, ntotal))))
         print("  Debrief unlocked →  " + cyan("python algo.py debrief %d" % ex) + "      Reference solution →  " + cyan("python algo.py solution %d" % ex))
     else:
         if all(t["outcome"] == "passed" or t["message"].startswith("TODO") for t in required):
-            print(yellow("  %d/%d tests pass." % (npass, len(required))) + "  Read  exercises/%s/README.md  then write your code in  %s" % (progress.exercise_dir(ex).name, progress.exercise_file(ex).name))
+            print(yellow("  %d/%d tests pass." % (npass, ntotal)) + "  Read  exercises/%s/README.md  then write your code in  %s" % (progress.exercise_dir(ex).name, progress.exercise_file(ex).name))
         else:
-            print(yellow("  %d/%d tests pass." % (npass, len(required))) + "  Read the first ❌ carefully — it tells you exactly what went wrong.")
+            print(yellow("  %d/%d tests pass." % (npass, ntotal)) + "  Read the first ❌ carefully — it tells you exactly what went wrong.")
         print("  Stuck?  " + cyan("python algo.py hint %d" % ex))
     if data.get("borrowed"):
         names = ", ".join("%s (ex %02d)" % (n, i) for i, n in data["borrowed"])
@@ -245,9 +249,10 @@ def run_one(ex, extra=(), show_all=False):
 
     path = progress.exercise_file(ex)
     problems = toolbox.check_file(path, vault.entry(ex).get("allow", [])) if path else []
-    if problems and ok:
+    written = path is not None and "NotImplementedError" not in path.read_text(encoding="utf-8")
+    if problems and (ok or written) and not filtered:
         print()
-        print(yellow("  🧰 Toolbox check — it works, but the exam would not accept:"))
+        print(yellow("  🧰 Toolbox check — " + ("it works, but the exam would not accept:" if ok else "not blocking, but the exam would not accept:")))
         limit = len(problems) if show_all else 15
         for line, msg in problems[:limit]:
             print("     line %d: %s" % (line, msg))
@@ -273,7 +278,25 @@ def cmd_test(args):
             rest.append(a)
         i += 1
     ids = parse_ids(rest)
-    results = [run_one(i, extra, show_all) for i in ids]
+    if len(ids) > 1 and not extra:
+        import contextlib
+        import io
+        results = []
+        for i in ids:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                ok = run_one(i, extra, show_all)
+            text = buf.getvalue()
+            title = vault.entry(i)["title"]
+            if ok:
+                print("  %s %02d  %s" % (green("✅"), i, title))
+            elif "TODO" in text and "❌" not in text:
+                print("  %s %02d  %s  %s" % (dim("⬜"), i, title, dim("(not started)")))
+            else:
+                print(text.rstrip())
+            results.append(ok)
+    else:
+        results = [run_one(i, extra, show_all) for i in ids]
     if len(ids) > 1:
         print()
         print(bold("Summary: %d/%d exercises passed." % (sum(results), len(results))))

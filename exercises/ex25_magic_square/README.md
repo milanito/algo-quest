@@ -20,8 +20,9 @@ M is a square n x n matrix of integers (n >= 1). Write:
   is_magic(M)         True if all the rows, all the columns and the two diagonals have
                       the SAME sum. (Do NOT require different numbers.)
   is_perfect_magic(M) True if is_magic(M) AND the cells contain exactly the numbers
-                      1, 2, ..., n*n, each once. (Use a table: histogram from ex 12! Check that every value is between 1 and n*n BEFORE
-                         building the table, then read the cells with two nested loops.)
+                      1, 2, ..., n*n, each once. (Use a table: histogram(L, size) from ex 12 wants a FLAT list: first copy the
+                      n*n cells of the matrix into one list with two nested loops. Check that every
+                      value is between 1 and n*n BEFORE building the table.)
 ```
 
 ## 🧪 Examples

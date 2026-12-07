@@ -51,7 +51,7 @@ use an explicit STACK, a list where you append and pop() the LAST element, and a
 
 ## 🔗 Link with what you already built
 
-Neighbours and borders (ex 27, same in_grid idea, 4 directions now), a matrix of
+Neighbours and borders (the in_grid idea of ex 27: both coordinates >= 0 and < the sizes; 4 directions now), a matrix of
 booleans like the "seen" table of ex 17, and a STACK in the role the recursion would
 play. The same skeleton solves mazes, paint-bucket tools and connected components.
 
