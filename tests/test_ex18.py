@@ -28,7 +28,7 @@ insertion_sort_count = fn(EX, "insertion_sort_count")
 ])
 def test_insert_sorted(L, x, expected):
     is_none(insert_sorted(L, x))
-    eq(L, expected)
+    eq(L, expected, what="list after")
 
 
 def test_insert_in_place_keeps_same_list_object():
@@ -44,7 +44,7 @@ def test_insert_in_place_keeps_same_list_object():
 def test_insertion_sort_small(L):
     expected = sorted(L)
     is_none(insertion_sort(L))
-    eq(L, expected)
+    eq(L, expected, what="list after")
 
 
 def test_insertion_sort_random():
@@ -53,7 +53,7 @@ def test_insertion_sort_random():
         L = [rnd.randint(-20, 20) for _ in range(rnd.randint(0, 40))]
         expected = sorted(L)
         insertion_sort(L)
-        eq(L, expected)
+        eq(L, expected, what="list after")
 
 
 def test_best_case_is_linear():
@@ -75,4 +75,4 @@ def test_bonus_count_shifts():
     eq(insertion_sort_count([3, 2, 1]), 3)
     L = [2, 4, 1, 3]
     eq(insertion_sort_count(L), 3)
-    eq(L, [1, 2, 3, 4])
+    eq(L, [1, 2, 3, 4], what="list after")

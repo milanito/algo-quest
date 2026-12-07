@@ -14,7 +14,8 @@ specific number — without visiting the whole hall.
 M is a matrix whose rows are sorted increasingly (left to right) AND whose columns are
 sorted increasingly (top to bottom). Values may repeat. M has at least 1 row and 1 column. Write:
 
-  search_rows(M, x)     True if x is in M, using binary_search (ex 20) on every row.
+  search_rows(M, x)     True if x is in M, using binary_search (ex 20: binary_search(L, x) returns
+                        True or False) on every row.
                         (The "good" solution: about rows x log2(cols) reads.)
   search_matrix(M, x)   True if x is in M, reading AT MOST rows + cols + 4 cells in total
                         (a Spy is watching your cells!). Start from a corner...
@@ -40,8 +41,10 @@ False
 ## 📏 Rules
 
 - Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
-- Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
-  comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
+- Not allowed: `sorted`/`min`/`max`/`sum`, `.index()`/`.count()`/`.split()` and other methods, slicing `L[a:b]`,
+  list operators (`+`, `*`, `==`), `x in L`, comprehensions, dictionaries, sets, imports, one-line `a if c else b`,
+  chained comparisons (`a < b < c`: write `a < b and b < c`), `*` unpacking.
+  The point is the **algorithm**, not Python tricks.
   `python algo.py test 28` warns you if you drift away from the toolbox (it never blocks you).
 
 ## 🔗 Link with what you already built

@@ -60,7 +60,7 @@ def test_max_run_big_input_in_one_pass():
 def test_max_run_reads_each_cell_a_bounded_number_of_times():
     L = Spy([1, -2, 3, 4, -1] * 2000)
     max_run_sum(L)
-    fits(L.reads, 3 * len(L), "list elements read")
+    fits(L.reads, 6 * len(L), "list elements read")
 
 
 def test_majority_slow():

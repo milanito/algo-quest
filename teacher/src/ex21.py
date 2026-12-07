@@ -208,6 +208,14 @@ def test_bonus_merge_three():
     eq(merge_three([1, 4], [2, 5], [0, 3, 6]), [0, 1, 2, 3, 4, 5, 6])
     eq(merge_three([], [], []), [])
     eq(merge_three([1], [], [0]), [0, 1])
+def test_common_and_merge_unique_are_linear():
+    n = 3000
+    for f in (common, merge_unique):
+        A = Spy(list(range(0, 2 * n, 2)))
+        B = Spy(list(range(0, 3 * n, 3)))
+        f(A, B)
+        fits(A.reads + B.reads, 8 * (len(A) + len(B)), "list elements read by %s" % f.__name__)
+
 '''
 
 HINTS = [

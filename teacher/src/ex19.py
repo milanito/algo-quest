@@ -132,7 +132,7 @@ def test_index_of_min(L, start, expected):
 def test_selection_sort_small(L):
     expected = sorted(L)
     is_none(selection_sort(L))
-    eq(L, expected)
+    eq(L, expected, what="list after")
 
 
 def test_selection_sort_random():
@@ -141,7 +141,7 @@ def test_selection_sort_random():
         L = [rnd.randint(-30, 30) for _ in range(rnd.randint(0, 40))]
         expected = sorted(L)
         selection_sort(L)
-        eq(L, expected)
+        eq(L, expected, what="list after")
 
 
 def test_at_most_n_minus_one_swaps():
@@ -152,7 +152,7 @@ def test_at_most_n_minus_one_swaps():
     L = Spy(values)
     selection_sort(L)
     eq(L.plain(), list(range(n)))
-    fits(L.writes, 2 * (n - 1), "cell writes (each swap writes 2 cells)")
+    fits(L.writes, 2 * (n - 1), "cell writes for n = %d (one swap writes 2 cells; at most n - 1 swaps are allowed: do not swap when the minimum is already in place)" % n)
 
 
 def test_quadratic_comparisons_even_when_sorted():
@@ -168,7 +168,7 @@ def test_bonus_selection_sort_max():
         L = [rnd.randint(0, 25) for _ in range(rnd.randint(0, 30))]
         expected = sorted(L)
         selection_sort_max(L)
-        eq(L, expected)
+        eq(L, expected, what="list after")
 '''
 
 HINTS = [

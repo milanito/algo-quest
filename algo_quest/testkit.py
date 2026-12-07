@@ -51,7 +51,11 @@ def fn(ex, name):
         except (AssertionError, pytest.fail.Exception, TimeoutError):
             raise
         except RecursionError:
-            raise AssertionError("%s -> RecursionError: infinite (or too deep) recursion. Missing base case?" % shown)
+            raise AssertionError(
+                "%s -> RecursionError: the recursion is too deep for this input.\n"
+                "   Either a base case is missing, or the method is too weak for this input\n"
+                "   (many equal values? a very long chain?): use the method suggested in the statement,\n"
+                "   for example the 3-zone partition or an explicit stack." % shown)
         except Exception as e:  # the student's code crashed
             if _LAST["expect"] and type(e) is Exception:
                 raise  # a deliberate `raise Exception(...)`, asked by the exercise
@@ -69,7 +73,7 @@ def module_of(ex):
     return loader.load_for_tests(ex)
 
 
-def eq(got, expected, note=""):
+def eq(got, expected, note="", what="returned"):
     same = got == expected
     if isinstance(got, bool) != isinstance(expected, bool):
         same = False  # True must be True, not 1
@@ -77,9 +81,13 @@ def eq(got, expected, note=""):
         return
     lines = [
         "%s" % _LAST["call"] if _LAST["call"] else "your function",
-        "   returned : %s" % short(got, 90),
+        "   %-8s : %s" % (what, short(got, 90)),
         "   expected : %s" % short(expected, 90),
     ]
+    if got is None and expected is not None and what == "returned":
+        lines.append("   (your function returned None: did you forget `return`? `print` is not `return`)")
+    elif isinstance(got, bool) != isinstance(expected, bool) and got == expected:
+        lines.append("   (a %s was expected, but you returned a %s)" % (type(expected).__name__, type(got).__name__))
     if note:
         lines.append("   (%s)" % note)
     raise AssertionError("\n".join(lines))
@@ -99,7 +107,9 @@ def fits(value, limit, what):
     """Assert value <= limit with a readable message (for 'cost' checks)."""
     if value > limit:
         raise AssertionError(
-            "%s\n   %s: %d  — but at most %d are allowed.\n   Your algorithm does too much work: look for a smarter way."
+            "%s\n   %s: %d  — but at most %d are allowed.\n"
+            "   Too much work: either read each cell ONCE into a variable instead of again and again,\n"
+            "   or the algorithm itself can be smarter (see the statement for the expected cost)."
             % (_LAST["call"], what, value, limit)
         )
 

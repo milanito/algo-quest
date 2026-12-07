@@ -38,7 +38,7 @@ EXAMPLES = r'''
 '''
 
 LINK = r'''
-Your histogram from exercise 12 does the heavy lifting (size 256 this time). To
+Your histogram from exercise 12 (histogram(L, size) returns a list of `size` counters) does the heavy lifting (size 256 this time). To
 use it you must first turn the characters into integers: a small translation step
 with ord. And min_max_positions from exercise 04 would find the champion...
 (min_max_positions returns the FIRST maximum, which is exactly the smallest code on a tie).

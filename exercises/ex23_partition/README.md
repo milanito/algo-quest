@@ -21,7 +21,10 @@ Write, IN PLACE:
   quick_sort(L)               sort L in place: choose the middle element's value as pivot,
                               partition, then sort the left zone and the right zone
                               recursively. Returns None.
-                              (extract-free: you may add start/end parameters in a helper.)
+                              (quick_sort needs a helper that works on a RANGE [lo, hi[ of the list: write a
+                              second partition function with extra parameters lo and hi.
+                              Use the 3 zones: a 2-zone partition recurses too deep when
+                              many values are equal.)
 ```
 
 ## 🧪 Examples
@@ -41,8 +44,10 @@ Write, IN PLACE:
 ## 📏 Rules
 
 - Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
-- Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
-  comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
+- Not allowed: `sorted`/`min`/`max`/`sum`, `.index()`/`.count()`/`.split()` and other methods, slicing `L[a:b]`,
+  list operators (`+`, `*`, `==`), `x in L`, comprehensions, dictionaries, sets, imports, one-line `a if c else b`,
+  chained comparisons (`a < b < c`: write `a < b and b < c`), `*` unpacking.
+  The point is the **algorithm**, not Python tricks.
   `python algo.py test 23` warns you if you drift away from the toolbox (it never blocks you).
 
 ## 🔗 Link with what you already built

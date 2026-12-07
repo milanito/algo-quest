@@ -56,7 +56,7 @@ def test_n_log_n_comparisons():
     L, c = counted(values)
     R = merge_sort(L)
     eq(plain(R), list(range(n)))
-    fits(c.n, n * 13, "comparisons (n log2 n is about 12 n)")
+    fits(c.n, n * 13, "comparisons for n = %d (the limit is 13 n; merge sort needs about n log2 n = 12 n)" % n)
 
 
 def test_big_input():

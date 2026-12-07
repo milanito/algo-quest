@@ -235,6 +235,11 @@ def test_bonus_best_value_3():
     eq(best_value_3([5, 4, 3], [10, 7, 6], 1), 0)
     eq(best_value_3([1, 1, 1, 1], [1, 2, 3, 4], 3), 9)
     eq(best_value_3([1, 1, 1, 1], [4, 3, 2, 1], 3), 9)
+def test_price_equal_to_the_maximum():
+    eq(max_books([10000, 5], 10005), 2)
+    eq(cheapest_basket([10000, 10000], 2), 20000)
+    eq(max_books([10000], 10000), 1)
+
 '''
 
 HINTS = [

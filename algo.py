@@ -12,6 +12,7 @@
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -127,12 +128,13 @@ def cmd_status():
 
 
 # ----------------------------------------------------------------------------- test
-def run_one(ex, quiet_header=False):
+def run_one(ex, extra=(), show_all=False):
     e = vault.entry(ex)
     fd, report = tempfile.mkstemp(suffix=".json")
     os.close(fd)
     env = dict(os.environ, ALGO_RESULTS_FILE=report)
-    cmd = [sys.executable, "-m", "pytest", "tests/test_ex%02d.py" % ex, "-q", "--tb=no", "-p", "no:cacheprovider"]
+    cmd = [sys.executable, "-m", "pytest", "tests/test_ex%02d.py" % ex, "-q", "--tb=no", "-p", "no:cacheprovider"] + list(extra)
+    print(dim("  running the tests of exercise %02d... (a test stuck in an infinite loop is stopped after a few seconds)" % ex), flush=True)
     proc = subprocess.run(cmd, cwd=str(ROOT), env=env, capture_output=True, text=True)
     try:
         with open(report, encoding="utf-8") as f:
@@ -156,9 +158,17 @@ def run_one(ex, quiet_header=False):
     bonus = [t for t in tests if t["bonus"]]
     ok = bool(required) and all(t["outcome"] == "passed" for t in required)
 
+    shown = set()
     for t in required:
         label = t["name"].replace("test_", "", 1).replace("_", " ")
         if t["outcome"] == "passed":
+            base = label.split("[")[0]
+            if "[" in label:
+                if base in shown:
+                    continue
+                shown.add(base)
+                cases = sum(1 for u in required if u["outcome"] == "passed" and u["name"].replace("test_", "", 1).replace("_", " ").split("[")[0] == base)
+                label = "%s  (%d cases)" % (base, cases)
             print("  %s %s" % (green("✅"), label))
         else:
             todo = t["message"].startswith("TODO")
@@ -172,7 +182,7 @@ def run_one(ex, quiet_header=False):
         for t in bonus:
             label = t["name"].replace("test_bonus_", "", 1).replace("_", " ")
             if t["outcome"] == "passed":
-                print("  %s %s" % (green("🎁"), label))
+                print("  %s %s  %s" % (green("✅"), label, dim("(bonus)")))
             else:
                 msg = t["message"] or ""
                 if msg.startswith("TODO"):
@@ -195,23 +205,33 @@ def run_one(ex, quiet_header=False):
     if data.get("borrowed"):
         names = ", ".join("%s (ex %02d)" % (n, i) for i, n in data["borrowed"])
         print(dim("  🔗 Library loan: this exercise used the reference version of %s because yours isn't passing yet." % names))
+        for i, n in data["borrowed"]:
+            m = re.search(r"def %s\(([^)]*)\):\n\s+\"\"\"(.*?)\"\"\"" % re.escape(n), vault.entry(i)["starter"], flags=re.S)
+            if m:
+                print(dim("       %s(%s)  —  %s" % (n, m.group(1), " ".join(m.group(2).split()))))
+        firsts = sorted(set(i for i, n in data["borrowed"]))
+        print(dim("     It counts for your rank once exercise %s passes." % " and ".join("%02d" % i for i in firsts)))
 
     path = progress.exercise_file(ex)
     problems = toolbox.check_file(path, vault.entry(ex).get("allow", [])) if path else []
     if problems and ok:
         print()
         print(yellow("  🧰 Toolbox check — it works, but the exam would not accept:"))
-        for line, msg in problems[:8]:
+        limit = len(problems) if show_all else 15
+        for line, msg in problems[:limit]:
             print("     line %d: %s" % (line, msg))
-        if len(problems) > 8:
-            print("     ... and %d more." % (len(problems) - 8))
+        if len(problems) > limit:
+            print("     ... and %d more (python algo.py test %d --all shows everything)." % (len(problems) - limit, ex))
         print(dim("     (Same result with the allowed tools = full marks. Try again without them!)"))
     return ok
 
 
 def cmd_test(args):
+    show_all = "--all" in args
+    extra = [x for x in args if x.startswith("-") and x != "--all" and not x[1:].isdigit()]
+    args = [x for x in args if not x.startswith("-")]
     ids = parse_ids(args)
-    results = [run_one(i) for i in ids]
+    results = [run_one(i, extra, show_all) for i in ids]
     if len(ids) > 1:
         print()
         print(bold("Summary: %d/%d exercises passed." % (sum(results), len(results))))
@@ -360,6 +380,9 @@ def main(argv):
         return
     if cmd not in table:
         sys.exit("Unknown command %r.\n%s" % (cmd, __doc__))
+    if cmd in ("hint", "h", "debrief", "d", "solution", "show", "reset") and rest and rest[0].isdigit():
+        if int(rest[0]) not in vault.ids():
+            sys.exit("No exercise number %s. Try `python algo.py` to see the map." % rest[0])
     try:
         table[cmd](rest)
     except ValueError:

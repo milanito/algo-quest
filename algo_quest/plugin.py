@@ -9,8 +9,9 @@ import pytest
 
 from . import chain, loader, progress
 
-TIMEOUT = float(os.environ.get("ALGO_TIMEOUT", "10"))
+TIMEOUT = float(os.environ.get("ALGO_TIMEOUT", "4"))
 RESULTS = {}
+TIMED_OUT = set()  # exercises where a test already timed out in this run
 
 
 def _ex_of(item):
@@ -30,6 +31,16 @@ def _message(excinfo):
     if isinstance(exc, TimeoutError):
         return str(exc)
     return "%s: %s" % (type(exc).__name__, exc)
+
+
+def pytest_runtest_setup(item):
+    ex = _ex_of(item)
+    if ex in TIMED_OUT:
+        pytest.fail(
+            "Not run: an earlier test of this exercise timed out. That is almost always an infinite loop: "
+            "check that the variables of your while loops really change at every turn. Fix it, then test again.",
+            pytrace=False,
+        )
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -59,6 +70,8 @@ def pytest_runtest_makereport(item, call):
     ex = _ex_of(item)
     if ex is None:
         return
+    if call.excinfo is not None and isinstance(call.excinfo.value, TimeoutError):
+        TIMED_OUT.add(ex)
     if rep.when == "call" or (rep.when == "setup" and rep.failed):
         entry = {
             "name": item.name,

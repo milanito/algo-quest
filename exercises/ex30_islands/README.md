@@ -43,8 +43,10 @@ use an explicit STACK, a list where you append and pop() the LAST element, and a
 ## 📏 Rules
 
 - Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
-- Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
-  comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
+- Not allowed: `sorted`/`min`/`max`/`sum`, `.index()`/`.count()`/`.split()` and other methods, slicing `L[a:b]`,
+  list operators (`+`, `*`, `==`), `x in L`, comprehensions, dictionaries, sets, imports, one-line `a if c else b`,
+  chained comparisons (`a < b < c`: write `a < b and b < c`), `*` unpacking.
+  The point is the **algorithm**, not Python tricks.
   `python algo.py test 30` warns you if you drift away from the toolbox (it never blocks you).
 
 ## 🔗 Link with what you already built

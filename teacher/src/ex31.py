@@ -54,7 +54,7 @@ queue check, then merge into classify.
 
 SOLO = r'''
 BONUS  min_on_top(log): while simulating a stack, return the smallest value that was
-EVER on top of the stack after an operation (None if the log is empty). Don't scan the
+EVER on top of the stack after an operation (None if the stack is never non-empty). Don't scan the
 stack to find the minimum at each step.
 '''
 

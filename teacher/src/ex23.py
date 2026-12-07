@@ -20,7 +20,10 @@ Write, IN PLACE:
   quick_sort(L)               sort L in place: choose the middle element's value as pivot,
                               partition, then sort the left zone and the right zone
                               recursively. Returns None.
-                              (extract-free: you may add start/end parameters in a helper.)
+                              (quick_sort needs a helper that works on a RANGE [lo, hi[ of the list: write a
+                              second partition function with extra parameters lo and hi.
+                              Use the 3 zones: a 2-zone partition recurses too deep when
+                              many values are equal.)
 '''
 
 EXAMPLES = r'''
@@ -144,6 +147,13 @@ kth_smallest = fn(EX, "kth_smallest")
 
 
 def check_partition(original, pivot):
+    try:
+        return _check_partition(original, pivot)
+    except AssertionError as e:
+        raise AssertionError("partition(%s, %s) did not give a valid result:\n   %s" % (original, pivot, str(e).replace("\n", "\n   ")))
+
+
+def _check_partition(original, pivot):
     L = list(original)
     result = partition(L, pivot)
     check(isinstance(result, tuple) and len(result) == 2, "partition must return a pair (i, j)")
@@ -191,7 +201,7 @@ def test_partition_one_pass():
 def test_quick_sort_small(L):
     expected = sorted(L)
     is_none(quick_sort(L))
-    eq(L, expected)
+    eq(L, expected, what="list after")
 
 
 def test_quick_sort_random():
@@ -200,23 +210,23 @@ def test_quick_sort_random():
         L = [rnd.randint(-40, 40) for _ in range(rnd.randint(0, 60))]
         expected = sorted(L)
         quick_sort(L)
-        eq(L, expected)
+        eq(L, expected, what="list after")
 
 
 def test_quick_sort_on_sorted_input_stays_fast():
     n = 400
     L = list(range(n))
     quick_sort(L)
-    eq(L, list(range(n)))
+    eq(L, list(range(n)), what="list after")
     L = list(range(n, 0, -1))
     quick_sort(L)
-    eq(L, list(range(1, n + 1)))
+    eq(L, list(range(1, n + 1)), what="list after")
 
 
 def test_quick_sort_many_duplicates():
     L = [i % 3 for i in range(5000)]
     quick_sort(L)
-    eq(L, sorted([i % 3 for i in range(5000)]))
+    eq(L, sorted([i % 3 for i in range(5000)]), what="list after")
 
 
 def test_bonus_kth_smallest():

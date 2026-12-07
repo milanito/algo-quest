@@ -39,8 +39,10 @@ Write three functions:
 ## 📏 Rules
 
 - Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
-- Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
-  comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
+- Not allowed: `sorted`/`min`/`max`/`sum`, `.index()`/`.count()`/`.split()` and other methods, slicing `L[a:b]`,
+  list operators (`+`, `*`, `==`), `x in L`, comprehensions, dictionaries, sets, imports, one-line `a if c else b`,
+  chained comparisons (`a < b < c`: write `a < b and b < c`), `*` unpacking.
+  The point is the **algorithm**, not Python tricks.
   `python algo.py test 12` warns you if you drift away from the toolbox (it never blocks you).
 
 ## 🔗 Link with what you already built
@@ -57,7 +59,7 @@ relationship between a value v and the position of its counter?
 
 ## 🎒 Solo corner — on your own, at home, after the debrief
 
-Check by hand: sum(H) should always equal len(L). Why? Write it as a comment.
+Check by hand: adding all the counters of H should always give len(L). Why? Write it as a comment.
 BONUS cumulative(H): prefix sums, used by the advanced sorts (counting sort in
 its stable form, radix sort).
 

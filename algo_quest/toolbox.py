@@ -40,6 +40,23 @@ def _list_names(tree):
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "append":
             if isinstance(node.func.value, ast.Name):
                 names.add(node.func.value.id)
+    # parameters that are used like lists: A[i] or len(A) (but not text[i] given to ord / chr)
+    if isinstance(tree, ast.FunctionDef):
+        params = set(a.arg for a in tree.args.args)
+        names.update(p for p in params if p[:1].isupper())  # course convention: L, A, B, M... are lists
+        texty = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("ord", "chr"):
+                for sub in ast.walk(node):
+                    if isinstance(sub, ast.Name):
+                        texty.add(sub.id)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name):
+                if node.value.id in params and node.value.id not in texty:
+                    names.add(node.value.id)
+            elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "len":
+                if node.args and isinstance(node.args[0], ast.Name) and node.args[0].id in params and node.args[0].id not in texty:
+                    names.add(node.args[0].id)
     return names
 
 
