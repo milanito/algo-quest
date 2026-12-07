@@ -149,8 +149,12 @@ def run_one(ex, extra=(), show_all=False):
         except OSError:
             pass
 
+    filtered = any(x in ("-k", "-m") or (x.startswith(("-k", "-m")) and not x.startswith("--")) for x in extra)
     print()
     print(bold("━━━ Exercise %02d · %s ━━━" % (ex, e["title"])))
+    if filtered and proc.returncode == 5:
+        print(red("  No test matches your -k / -m filter."))
+        return False
     if any(x.startswith("--durations") for x in extra):
         lines = proc.stdout.splitlines()
         for k, line in enumerate(lines):
@@ -213,6 +217,9 @@ def run_one(ex, extra=(), show_all=False):
 
     npass = sum(1 for t in required if t["outcome"] == "passed")
     print()
+    if filtered:
+        print(yellow("  Filtered run: %d/%d selected tests pass (not counted: run `python algo.py test %d` without a filter to validate)." % (npass, len(required), ex)))
+        return False
     if ok:
         print(green(bold("  🎉 EXERCISE %02d COMPLETE!  (%d/%d)" % (ex, npass, len(required)))))
         print("  Debrief unlocked →  " + cyan("python algo.py debrief %d" % ex) + "      Reference solution →  " + cyan("python algo.py solution %d" % ex))
@@ -298,7 +305,7 @@ def cmd_hint(args):
     print()
     print(bold("  💡 Hint %d/%d — Exercise %02d · %s" % (level, len(hints), ex, vault.entry(ex)["title"])))
     print()
-    print(textwrap.indent(hints[level - 1].strip(), "     "))
+    print(textwrap.indent(hints[level - 1].strip("\n").rstrip(), "     "))
     print()
     if level < len(hints):
         print(dim("  Need more?  python algo.py hint %d" % ex))
@@ -332,7 +339,7 @@ def cmd_debrief(args):
     print()
     print(bold("  🏁 DEBRIEF — Exercise %02d · %s" % (ex, vault.entry(ex)["title"])))
     print()
-    print(textwrap.indent(vault.entry(ex)["debrief"].strip(), "     "))
+    print(textwrap.indent(vault.entry(ex)["debrief"].strip("\n").rstrip(), "     "))
     print()
 
 
@@ -348,7 +355,7 @@ def cmd_solution(args):
     print(bold("  📜 Reference solution — Exercise %02d · %s" % (ex, vault.entry(ex)["title"])))
     print(dim("  (one possible solution — yours may be different and just as good!)"))
     print()
-    print(textwrap.indent(vault.entry(ex)["solution"].strip(), "     "))
+    print(textwrap.indent(vault.entry(ex)["solution"].strip("\n").rstrip(), "     "))
     print()
 
 
@@ -374,11 +381,13 @@ def cmd_reset(args):
             ans = input("This erases YOUR code in %s and restores the starter. Type 'yes' to confirm: " % path.name)
         except EOFError:
             ans = ""
+            print()
         if ans.strip().lower() != "yes":
             print("Cancelled.")
             return
     path.write_text(vault.entry(ex)["starter"], encoding="utf-8")
     progress.mark_failed(ex)
+    progress.reset_hints(ex)
     print("Starter restored: %s" % path.name)
 
 

@@ -126,6 +126,10 @@ def check_source(source, extra_allowed=()):
                             isinstance(r.value, ast.Name) and r.value.id in inner)):
                     list_funcs.add(fn_node.name)
 
+    def is_text(o):
+        return (isinstance(o, ast.Constant) and isinstance(o.value, str)) or isinstance(o, ast.JoinedStr) or (
+            isinstance(o, ast.Call) and isinstance(o.func, ast.Name) and o.func.id in ("str", "chr"))
+
     def is_list(o):
         if isinstance(o, ast.Call) and isinstance(o.func, ast.Name) and o.func.id in list_funcs:
             return True
@@ -173,10 +177,12 @@ def check_source(source, extra_allowed=()):
         elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
             add(node, "`/` gives a float: use `//` for an integer division")
         elif isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Mult)):
-            if is_list(node.left) or is_list(node.right):
+            if (is_list(node.left) or is_list(node.right)) and not (is_text(node.left) or is_text(node.right)):
                 add(node, "operators (+, *) on lists are not allowed")
         elif isinstance(node, ast.AugAssign) and isinstance(node.op, (ast.Add, ast.Mult)):
-            if is_list(node.value) or (isinstance(node.target, ast.Name) and node.target.id in current["lists"]):
+            if is_text(node.value):
+                pass
+            elif is_list(node.value) or (isinstance(node.target, ast.Name) and node.target.id in current["lists"]):
                 add(node, "operators (+=, *=) on lists are not allowed")
         elif isinstance(node, ast.IfExp):
             add(node, "the one-line `a if c else b` is not in the toolbox: write a normal if / else")

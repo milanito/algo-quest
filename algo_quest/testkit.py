@@ -18,12 +18,17 @@ def short(x, limit=70):
 
 def _student_frame(exc):
     tb = exc.__traceback__
-    where = ""
+    frames = []
     while tb is not None:
         fname = tb.tb_frame.f_code.co_filename
         if "exercises" in fname.replace("\\", "/").split("/"):
-            where = "%s, line %d" % (fname.replace("\\", "/").split("/")[-1], tb.tb_lineno)
+            frames.append((fname.replace("\\", "/").split("/")[-1], tb.tb_lineno))
         tb = tb.tb_next
+    if not frames:
+        return ""
+    where = "%s, line %d" % frames[-1]
+    if frames[0][0] != frames[-1][0]:  # the crash is inside a function borrowed from another exercise
+        where += " (borrowed function; it was called from YOUR %s, line %d: check the arguments you give it)" % frames[0]
     return where
 
 

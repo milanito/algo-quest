@@ -21,7 +21,7 @@ def max_run_sum(L):
 
 
 def majority_slow(L):
-    """The value that appears more than len(L)/2 times, else None. Use count."""
+    """The value that appears more than half of len(L) times, else None. Use count."""
     # ✏️ YOUR CODE
     raise NotImplementedError("TODO")
 
