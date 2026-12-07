@@ -37,14 +37,16 @@ Write (using histogram from ex 12 and min_max_positions from ex 04):
 ## 📏 Rules
 
 - Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
-- Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
-  comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
+- Not allowed: `sorted`/`min`/`max`/`sum`, `.index()`/`.count()`/`.split()` and other methods, slicing `L[a:b]`,
+  list operators (`+`, `*`, `==`), `x in L`, comprehensions, dictionaries, sets, imports, one-line `a if c else b`,
+  chained comparisons (`a < b < c`: write `a < b and b < c`), `*` unpacking.
+  The point is the **algorithm**, not Python tricks.
   `python algo.py test 14` warns you if you drift away from the toolbox (it never blocks you).
 
 ## 🔗 Link with what you already built
 
 Two earlier bricks meet here: histogram (ex 12) tells how many of each value, and
-min_max_positions (ex 04) finds the largest value so that sort_naturals can size
+min_max_positions (ex 04: it returns the PAIR (position of the min, position of the max)) finds the largest value so that sort_naturals can size
 its table. The exam asked to read and explain this exact algorithm (Info-sup
 2019 "What is it?", Info-sup 2023 "mystery") — now you build it yourself.
 

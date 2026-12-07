@@ -52,6 +52,10 @@ try `python3` or `py`).
 | `python algo.py doctor` | check the installation |
 
 You can also use plain pytest: `python -m pytest tests/test_ex05.py`.
+Extra pytest flags work after the number, for example `python algo.py test 5 --durations=5`;
+`python algo.py test 5 --all` shows every toolbox warning instead of the first 15.
+A test stuck in an infinite loop is stopped after about 4 seconds, and the remaining tests
+of that exercise are not run until you fix the loop.
 
 ---
 
@@ -62,7 +66,8 @@ Allowed: `len`, `range`, `append`, `pop()` (no argument), tuples, `raise Excepti
 
 Not allowed (the exams forbid them too): `sorted`, `min`, `max`, `sum`, slicing `L[a:b]`,
 list operators (`+`, `*`, `==` between lists), `x in L`, comprehensions, dictionaries,
-sets, imports, `del`.
+sets, imports, `del`, methods such as `.index()`, `.count()`, `.split()`, the one-line
+`a if c else b`, chained comparisons (`a < b < c`: write `a < b and b < c`).
 
 The tests do not police this; a friendly **toolbox check** runs after you pass and tells
 you what an exam would not accept. Fix it: it is good training.

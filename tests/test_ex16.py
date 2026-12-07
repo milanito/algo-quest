@@ -56,6 +56,8 @@ def test_bonus_steps_to_reach():
     eq(steps_to_reach(6, 1), 8)
     eq(steps_to_reach(6, 7), -1)
 def test_hailstone_length_builds_no_list():
+    check("hailstone" not in calls_in(EX, "hailstone_length"),
+          "hailstone_length must not call hailstone (that builds the whole list): count with a variable")
     check(not creates_list(EX, "hailstone_length"),
           "hailstone_length must use a counter, not a list: no [] / append allowed inside it")
 

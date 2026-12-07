@@ -51,7 +51,7 @@ def test_the_list_is_read_only_once():
     L = Spy([i % 10 for i in range(4000)])
     H = histogram(L, 10)
     eq(H, [400] * 10)
-    fits(L.reads, 2 * 4000 + 4, "list elements read")
+    fits(L.reads, 2 * 4000 + 4, "list elements read for n = 4000 (about 2 reads per element is the limit: one loop, no second pass)")
 
 
 def test_big_input_is_fast():

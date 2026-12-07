@@ -21,6 +21,7 @@ exception:   raise Exception("Empty list")
 Examples of hills:       1 4 8 12 12 5 2  (the top can appear twice: ... 12 | 12 ...)
                          12 25 40 52      15 8 3      7      4 4
 Examples of non-hills:   1 5 10 8 6 12    15 12 11 9 10 14 16    4 4 4
+(So a flat PAIR such as 4 4 is a hill, but three equal values are not.)
 ```
 
 ## 🧪 Examples
@@ -45,8 +46,10 @@ Exception: Empty list
 ## 📏 Rules
 
 - Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
-- Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
-  comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
+- Not allowed: `sorted`/`min`/`max`/`sum`, `.index()`/`.count()`/`.split()` and other methods, slicing `L[a:b]`,
+  list operators (`+`, `*`, `==`), `x in L`, comprehensions, dictionaries, sets, imports, one-line `a if c else b`,
+  chained comparisons (`a < b < c`: write `a < b and b < c`), `*` unpacking.
+  The point is the **algorithm**, not Python tricks.
   `python algo.py test 10` warns you if you drift away from the toolbox (it never blocks you).
 
 ## 🔗 Link with what you already built
