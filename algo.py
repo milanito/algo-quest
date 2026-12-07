@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""ALGO QUEST — your command centre.
+
+    python algo.py                 your map and progress
+    python algo.py test 7          run the tests of exercise 7   (also: 3-9, or no number = everything)
+    python algo.py hint 7          reveal the next hint of exercise 7 (one at a time!)
+    python algo.py debrief 7       what you just learned (unlocks when the tests pass)
+    python algo.py solution 7      the reference solution (unlocks when the tests pass)
+    python algo.py show 7          print the instructions of exercise 7
+    python algo.py reset 7         put the starter file of exercise 7 back (asks first)
+    python algo.py doctor          check that your setup works
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import textwrap
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+from algo_quest import progress, toolbox, vault  # noqa: E402
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+COLOR = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
+
+
+def paint(text, code):
+    return "\033[%sm%s\033[0m" % (code, text) if COLOR else text
+
+
+def green(t): return paint(t, "32")
+def red(t): return paint(t, "31")
+def yellow(t): return paint(t, "33")
+def cyan(t): return paint(t, "36")
+def bold(t): return paint(t, "1")
+def dim(t): return paint(t, "2")
+
+
+RANKS = [
+    (0, "Curious Visitor"),
+    (3, "Apprentice Archivist"),
+    (8, "Junior Librarian"),
+    (14, "Shelf Wizard"),
+    (20, "Catalogue Keeper"),
+    (27, "Sorting Sorcerer"),
+    (33, "Cartographer of Algoria"),
+    (38, "Vault Guardian"),
+    (41, "GRAND MASTER OF ALGORIA"),
+]
+
+
+def rank_of(n):
+    title = RANKS[0][1]
+    for need, name in RANKS:
+        if n >= need:
+            title = name
+    return title
+
+
+def parse_ids(args):
+    all_ids = vault.ids()
+    if not args or args[0] == "all":
+        return all_ids
+    out = []
+    for a in args:
+        if "-" in a:
+            lo, hi = a.split("-", 1)
+            out.extend(range(int(lo), int(hi) + 1))
+        else:
+            out.append(int(a))
+    bad = [i for i in out if i not in all_ids]
+    if bad:
+        sys.exit("No exercise number %s. Try `python algo.py` to see the map." % bad[0])
+    return out
+
+
+def started(ex):
+    path = progress.exercise_file(ex)
+    if path is None:
+        return False
+    return path.read_text(encoding="utf-8").replace("\r\n", "\n") != vault.entry(ex)["starter"]
+
+
+# ----------------------------------------------------------------------------- map
+def cmd_status():
+    ids = vault.ids()
+    done = [i for i in ids if progress.is_passed(i)]
+    bar_w = 30
+    fill = int(bar_w * len(done) / len(ids))
+    print()
+    print(bold("  🏛  ALGO QUEST — The Great Library of Algoria"))
+    print("  Rank: %s    Progress: %d/%d  [%s%s]" % (
+        yellow(rank_of(len(done))), len(done), len(ids), "█" * fill, "░" * (bar_w - fill)))
+    print()
+    for chap in vault.chapters():
+        print("  " + bold("Chapter %d — %s" % (chap["n"], chap["name"])) + dim("   " + chap["tagline"]))
+        for i in chap["exercises"]:
+            e = vault.entry(i)
+            if progress.is_passed(i):
+                mark = green("✅")
+            elif started(i):
+                mark = yellow("🟡")
+            else:
+                mark = "⬜"
+            print("     %s  %02d  %s" % (mark, i, e["title"]))
+        print()
+    nxt = next((i for i in ids if not progress.is_passed(i)), None)
+    if nxt is None:
+        print(green("  🎉 The library is fully restored. You are a GRAND MASTER OF ALGORIA!"))
+    else:
+        print("  ▶ Next quest: " + bold("exercises/%s/README.md" % progress.exercise_dir(nxt).name))
+        print("    Test it with  " + cyan("python algo.py test %d" % nxt) + "   —   stuck? " + cyan("python algo.py hint %d" % nxt))
+    print()
+    print(dim("  ⬜ not started   🟡 started   ✅ passed.   Nobody finishes everything in class: that's normal!"))
+    print()
+
+
+# ----------------------------------------------------------------------------- test
+def run_one(ex, quiet_header=False):
+    e = vault.entry(ex)
+    fd, report = tempfile.mkstemp(suffix=".json")
+    os.close(fd)
+    env = dict(os.environ, ALGO_RESULTS_FILE=report)
+    cmd = [sys.executable, "-m", "pytest", "tests/test_ex%02d.py" % ex, "-q", "--tb=no", "-p", "no:cacheprovider"]
+    proc = subprocess.run(cmd, cwd=str(ROOT), env=env, capture_output=True, text=True)
+    try:
+        with open(report, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        data = None
+    finally:
+        try:
+            os.remove(report)
+        except OSError:
+            pass
+
+    print()
+    print(bold("━━━ Exercise %02d · %s ━━━" % (ex, e["title"])))
+    if data is None or str(ex) not in data["results"]:
+        print(red("  The test runner could not run. Here is what pytest said:"))
+        print(textwrap.indent((proc.stdout + proc.stderr).strip()[-1500:], "    "))
+        return False
+    tests = data["results"][str(ex)]
+    required = [t for t in tests if not t["bonus"]]
+    bonus = [t for t in tests if t["bonus"]]
+    ok = bool(required) and all(t["outcome"] == "passed" for t in required)
+
+    for t in required:
+        label = t["name"].replace("test_", "", 1).replace("_", " ")
+        if t["outcome"] == "passed":
+            print("  %s %s" % (green("✅"), label))
+        else:
+            todo = t["message"].startswith("TODO")
+            print("  %s %s" % (yellow("📝") if todo else red("❌"), label))
+            if not todo:
+                print(textwrap.indent(t["message"], "       "))
+            else:
+                print("       " + dim(t["message"]))
+    if bonus:
+        print("  " + dim("— bonus (solo corner, optional) —"))
+        for t in bonus:
+            label = t["name"].replace("test_bonus_", "", 1).replace("_", " ")
+            if t["outcome"] == "passed":
+                print("  %s %s" % (green("🎁"), label))
+            else:
+                msg = t["message"].splitlines()[0] if t["message"] else ""
+                print("  %s %s  %s" % (dim("··"), label, dim(msg if msg.startswith("TODO") else "(not passing yet)")))
+
+    npass = sum(1 for t in required if t["outcome"] == "passed")
+    print()
+    if ok:
+        print(green(bold("  🎉 EXERCISE %02d COMPLETE!  (%d/%d)" % (ex, npass, len(required)))))
+        print("  Debrief unlocked →  " + cyan("python algo.py debrief %d" % ex) + "      Reference solution →  " + cyan("python algo.py solution %d" % ex))
+    else:
+        if all(t["outcome"] == "passed" or t["message"].startswith("TODO") for t in required):
+            print(yellow("  %d/%d tests pass." % (npass, len(required))) + "  Read  exercises/%s/README.md  then write your code in  %s" % (progress.exercise_dir(ex).name, progress.exercise_file(ex).name))
+        else:
+            print(yellow("  %d/%d tests pass." % (npass, len(required))) + "  Read the first ❌ carefully — it tells you exactly what went wrong.")
+        print("  Stuck?  " + cyan("python algo.py hint %d" % ex))
+    if data.get("borrowed"):
+        names = ", ".join("%s (ex %02d)" % (n, i) for i, n in data["borrowed"])
+        print(dim("  🔗 Library loan: this exercise used the reference version of %s because yours isn't passing yet." % names))
+
+    path = progress.exercise_file(ex)
+    problems = toolbox.check_file(path, vault.entry(ex).get("allow", [])) if path else []
+    if problems and ok:
+        print()
+        print(yellow("  🧰 Toolbox check — it works, but the exam would not accept:"))
+        for line, msg in problems[:8]:
+            print("     line %d: %s" % (line, msg))
+        print(dim("     (Same result with the allowed tools = full marks. Try again without them!)"))
+    return ok
+
+
+def cmd_test(args):
+    ids = parse_ids(args)
+    results = [run_one(i) for i in ids]
+    if len(ids) > 1:
+        print()
+        print(bold("Summary: %d/%d exercises passed." % (sum(results), len(results))))
+    n = progress.passed_count()
+    print()
+    print("  Rank: %s  (%d/%d exercises)" % (yellow(rank_of(n)), n, len(vault.ids())))
+    print()
+
+
+# ----------------------------------------------------------------------------- hint / debrief / solution
+def cmd_hint(args):
+    if not args:
+        sys.exit("Usage: python algo.py hint 7   (or: hint 7 2 to re-read hint 2)")
+    ex = int(args[0])
+    hints = vault.entry(ex)["hints"]
+    used = progress.hints_used(ex)
+    if len(args) > 1:
+        level = int(args[1])
+        if level > used:
+            sys.exit("You have not unlocked hint %d yet. Ask for the next one with `python algo.py hint %d`." % (level, ex))
+    else:
+        if used >= len(hints):
+            print(yellow("\n  You have seen all %d hints for exercise %02d." % (len(hints), ex)))
+            print("  Re-read them with `python algo.py hint %d 1`, `... 2`, `... 3`." % ex)
+            print("  Still stuck? Explain the problem OUT LOUD to your teammates (or a rubber duck) — then ask the teacher.\n")
+            return
+        level = used + 1
+        progress.use_hint(ex, level)
+    print()
+    print(bold("  💡 Hint %d/%d — Exercise %02d · %s" % (level, len(hints), ex, vault.entry(ex)["title"])))
+    print()
+    print(textwrap.indent(hints[level - 1].strip(), "     "))
+    print()
+    if level < len(hints):
+        print(dim("  Need more?  python algo.py hint %d" % ex))
+        print()
+
+
+def _gated(ex, what, force):
+    if progress.is_passed(ex):
+        return True
+    if force:
+        print(yellow("  (peeking before the tests pass — fine at home, but you will learn less. Try the hints first!)"))
+        return True
+    print()
+    print(yellow("  🔒 The %s of exercise %02d unlocks when its tests pass." % (what, ex)))
+    print("     Test:  python algo.py test %d      Hint:  python algo.py hint %d" % (ex, ex))
+    print(dim("     (Honestly given up? add --force. No shame — but read the hints first.)"))
+    print()
+    return False
+
+
+def cmd_debrief(args):
+    force = "--force" in args
+    args = [a for a in args if a != "--force"]
+    if not args:
+        sys.exit("Usage: python algo.py debrief 7")
+    ex = int(args[0])
+    if not _gated(ex, "debrief", force):
+        return
+    print()
+    print(bold("  🏁 DEBRIEF — Exercise %02d · %s" % (ex, vault.entry(ex)["title"])))
+    print()
+    print(textwrap.indent(vault.entry(ex)["debrief"].strip(), "     "))
+    print()
+
+
+def cmd_solution(args):
+    force = "--force" in args
+    args = [a for a in args if a != "--force"]
+    if not args:
+        sys.exit("Usage: python algo.py solution 7")
+    ex = int(args[0])
+    if not _gated(ex, "reference solution", force):
+        return
+    print()
+    print(bold("  📜 Reference solution — Exercise %02d · %s" % (ex, vault.entry(ex)["title"])))
+    print(dim("  (one possible solution — yours may be different and just as good!)"))
+    print()
+    print(textwrap.indent(vault.entry(ex)["solution"].strip(), "     "))
+    print()
+
+
+def cmd_show(args):
+    if not args:
+        sys.exit("Usage: python algo.py show 7")
+    path = progress.exercise_file(int(args[0]))
+    print()
+    print(dim("  instructions: %s     your code: %s" % ((path.parent / "README.md").relative_to(ROOT), path.relative_to(ROOT))))
+    print()
+    print((path.parent / "README.md").read_text(encoding="utf-8"))
+
+
+def cmd_reset(args):
+    yes = "--yes" in args
+    args = [a for a in args if a != "--yes"]
+    if not args:
+        sys.exit("Usage: python algo.py reset 7")
+    ex = int(args[0])
+    path = progress.exercise_file(ex)
+    if not yes:
+        ans = input("This erases YOUR code in %s and restores the starter. Type 'yes' to confirm: " % path.name)
+        if ans.strip().lower() != "yes":
+            print("Cancelled.")
+            return
+    path.write_text(vault.entry(ex)["starter"], encoding="utf-8")
+    progress.mark_failed(ex)
+    print("Starter restored: %s" % path.name)
+
+
+def cmd_doctor():
+    ok = True
+    print()
+    print("  Python  :", sys.version.split()[0], green("ok") if sys.version_info >= (3, 8) else red("too old (need 3.8+)"))
+    try:
+        import pytest
+        print("  pytest  :", pytest.__version__, green("ok"))
+    except ImportError:
+        ok = False
+        print("  pytest  :", red("missing  →  pip install -r requirements.txt"))
+    print("  vault   :", green("ok") if vault.ids() else red("broken"), "(%d exercises)" % len(vault.ids()))
+    missing = [i for i in vault.ids() if progress.exercise_file(i) is None]
+    print("  files   :", green("ok") if not missing else red("missing exercise files: %s" % missing))
+    print("  signals :", green("ok (timeouts enabled)") if hasattr(__import__("signal"), "setitimer") else yellow("no timeout protection on this OS — beware of infinite loops (use WSL/Linux/macOS ideally)"))
+    print()
+    print(green("  All good! Start with:  python algo.py test 0") if ok and not missing else red("  Fix the red lines above, then run doctor again."))
+    print()
+
+
+def main(argv):
+    if len(argv) < 2 or argv[1] in ("status", "map"):
+        return cmd_status()
+    cmd, rest = argv[1], argv[2:]
+    table = {
+        "test": cmd_test, "t": cmd_test,
+        "hint": cmd_hint, "h": cmd_hint,
+        "debrief": cmd_debrief, "d": cmd_debrief,
+        "solution": cmd_solution,
+        "show": cmd_show,
+        "reset": cmd_reset,
+    }
+    if cmd == "doctor":
+        return cmd_doctor()
+    if cmd in ("-h", "--help", "help"):
+        print(__doc__)
+        return
+    if cmd not in table:
+        sys.exit("Unknown command %r.\n%s" % (cmd, __doc__))
+    try:
+        table[cmd](rest)
+    except ValueError:
+        sys.exit("Expected an exercise number, e.g.  python algo.py %s 7" % cmd)
+
+
+if __name__ == "__main__":
+    main(sys.argv)

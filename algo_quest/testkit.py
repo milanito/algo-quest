@@ -1,0 +1,128 @@
+"""Helpers used by the tests in tests/.  (You do not need to read this file.)"""
+import sys
+
+import pytest
+
+from . import loader
+from .spy import Spy, counted, plain  # noqa: F401  (re-exported for the tests)
+
+_LAST = {"call": "", "expect": False}
+
+
+def short(x, limit=70):
+    s = repr(x)
+    if len(s) > limit:
+        s = s[: limit - 1] + "…"
+    return s
+
+
+def _student_frame(exc):
+    tb = exc.__traceback__
+    where = ""
+    while tb is not None:
+        fname = tb.tb_frame.f_code.co_filename
+        if "exercises" in fname.replace("\\", "/").split("/"):
+            where = "%s, line %d" % (fname.replace("\\", "/").split("/")[-1], tb.tb_lineno)
+        tb = tb.tb_next
+    return where
+
+
+def fn(ex, name):
+    """fn(7, "reverse") -> a callable that runs YOUR `reverse` from exercise 7."""
+
+    def call(*args, **kwargs):
+        shown = "%s(%s)" % (
+            name,
+            ", ".join([short(a) for a in args] + ["%s=%s" % (k, short(v)) for k, v in kwargs.items()]),
+        )
+        _LAST["call"] = shown
+        try:
+            mod = loader.load_for_tests(ex)
+        except SyntaxError as e:
+            raise AssertionError("Your file has a syntax error: %s (line %s)" % (e.msg, e.lineno))
+        except FileNotFoundError as e:
+            raise AssertionError(str(e))
+        if not hasattr(mod, name):
+            raise AssertionError("I can't find a function called `%s` in your file." % name)
+        try:
+            return getattr(mod, name)(*args, **kwargs)
+        except NotImplementedError:
+            pytest.fail("TODO: `%s` is not written yet." % name, pytrace=False)
+        except (AssertionError, pytest.fail.Exception, TimeoutError):
+            raise
+        except RecursionError:
+            raise AssertionError("%s -> RecursionError: infinite (or too deep) recursion. Missing base case?" % shown)
+        except Exception as e:  # the student's code crashed
+            if _LAST["expect"] and type(e) is Exception:
+                raise  # a deliberate `raise Exception(...)`, asked by the exercise
+            where = _student_frame(e)
+            raise AssertionError(
+                "%s crashed: %s: %s%s" % (shown, type(e).__name__, e, ("   <- " + where) if where else "")
+            )
+
+    call.__name__ = name
+    return call
+
+
+def module_of(ex):
+    """The module object of exercise `ex` (student's, or the reference one)."""
+    return loader.load_for_tests(ex)
+
+
+def eq(got, expected, note=""):
+    same = got == expected
+    if isinstance(got, bool) != isinstance(expected, bool):
+        same = False  # True must be True, not 1
+    if same:
+        return
+    lines = [
+        "%s" % _LAST["call"] if _LAST["call"] else "your function",
+        "   returned : %s" % short(got, 90),
+        "   expected : %s" % short(expected, 90),
+    ]
+    if note:
+        lines.append("   (%s)" % note)
+    raise AssertionError("\n".join(lines))
+
+
+def is_none(got, why="a function that works IN PLACE must not return anything (like list.sort())"):
+    if got is not None:
+        raise AssertionError("%s\n   returned : %s\n   but %s" % (_LAST["call"], short(got), why))
+
+
+def check(cond, message):
+    if not cond:
+        raise AssertionError(message)
+
+
+def fits(value, limit, what):
+    """Assert value <= limit with a readable message (for 'cost' checks)."""
+    if value > limit:
+        raise AssertionError(
+            "%s\n   %s: %d  — but at most %d are allowed.\n   Your algorithm does too much work: look for a smarter way."
+            % (_LAST["call"], what, value, limit)
+        )
+
+
+def unchanged(original_copy, L, what="input list"):
+    if list(L) != list(original_copy):
+        raise AssertionError(
+            "%s\n   your function modified the %s!\n   before : %s\n   after  : %s"
+            % (_LAST["call"], what, short(original_copy, 90), short(list(L), 90))
+        )
+
+
+def raises(f, *args):
+    """Assert that f(*args) deliberately does `raise Exception("...")`."""
+    _LAST["expect"] = True
+    try:
+        f(*args)
+    except AssertionError as e:
+        if "crashed" in str(e):
+            raise AssertionError(str(e) + "\n   (the exercise wants you to `raise Exception(\"...\")` yourself in that case)")
+        raise
+    except Exception as e:
+        return e
+    finally:
+        _LAST["expect"] = False
+    raise AssertionError("%s\n   returned normally, but it should `raise Exception(...)` here" % _LAST["call"])
