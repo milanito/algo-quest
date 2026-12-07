@@ -5,6 +5,7 @@ Run them with:  python algo.py test 21
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 21
@@ -64,6 +65,9 @@ def test_common():
     eq(common([1, 4, 9], [4, 5, 9]), [4, 9])
     eq(common([1, 2], [3, 4]), [])
     eq(common([], [1]), [])
+    eq(common([1, 4, 9], [4, 5]), [4])
+    eq(common([4, 5], [1, 4, 9]), [4])
+    eq(common([1, 2, 3], [3]), [3])
     eq(common([1, 2, 3], [1, 2, 3]), [1, 2, 3])
     n = 20000
     eq(len(common(list(range(0, n, 2)), list(range(0, n, 3)))), len(range(0, n, 6)))

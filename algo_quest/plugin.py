@@ -9,7 +9,7 @@ import pytest
 
 from . import chain, loader, progress
 
-TIMEOUT = float(os.environ.get("ALGO_TIMEOUT", "6"))
+TIMEOUT = float(os.environ.get("ALGO_TIMEOUT", "10"))
 RESULTS = {}
 
 
@@ -85,7 +85,10 @@ def pytest_sessionfinish(session, exitstatus):
         required = [t for t in tests if not t["bonus"]]
         ok = bool(required) and all(t["outcome"] == "passed" for t in required)
         if complete and not loader.solutions_mode():
-            (progress.mark_passed if ok else progress.mark_failed)(ex)
+            if ok:
+                progress.mark_passed(ex, loan=len(RESULTS) == 1 and bool(chain.USED_REFERENCE))
+            else:
+                progress.mark_failed(ex)
     path = os.environ.get("ALGO_RESULTS_FILE")
     if path:
         payload = {

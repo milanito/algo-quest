@@ -15,8 +15,8 @@ G is a rectangular grid of 0 (water) and 1 (land). Two land cells belong to the 
 island if you can go from one to the other by moving UP, DOWN, LEFT or RIGHT (not
 diagonally) on land cells. Write (reuse new_matrix, ex 24):
 
-  island_size(G, i, j)   the size of the island containing the land cell (i, j).
-                         G must be unchanged when you return.
+  island_size(G, i, j)   the size of the island containing the cell (i, j) (0 if (i, j) is
+                         water). G must be unchanged when you return.
   count_islands(G)       the number of islands. G must be unchanged when you return.
   biggest_island(G)      the size of the largest island (0 if there is no land).
 
@@ -42,7 +42,7 @@ use an explicit STACK, a list where you append and pop() the LAST element, and a
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 30` warns you if you drift away from the toolbox (it never blocks you).
@@ -63,7 +63,8 @@ when you push it, or when you pop it? Discuss what goes wrong with the other cho
 ## 🎒 Solo corner — on your own, at home, after the debrief
 
 BONUS  shortest_path(G, start, goal): the minimum number of moves between two land
-cells (4 directions), or -1 if impossible. Replace the stack by a QUEUE (take the
+cells (4 directions), or -1 if impossible (also -1 if start or goal is water;
+start == goal on land gives 0). Replace the stack by a QUEUE (take the
 FIRST element with an index, not pop()!): breadth-first search.
 
 ---

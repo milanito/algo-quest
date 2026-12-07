@@ -5,6 +5,7 @@ Run them with:  python algo.py test 25
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 25
@@ -45,11 +46,17 @@ def test_is_magic():
 
 
 def test_is_magic_catches_each_kind_of_error():
-    # rows and columns fine, diagonals wrong
+    # rows and columns all equal 6, both diagonals wrong
     eq(is_magic([[1, 2, 3], [3, 1, 2], [2, 3, 1]]), False)
-    # rows OK (sum 6) but a column is wrong
+    # rows and columns all equal 6, main diagonal 6 but anti-diagonal 9
+    eq(is_magic([[1, 2, 3], [2, 3, 1], [3, 1, 2]]), False)
+    # rows and columns all equal 6, main diagonal 9 but anti-diagonal 6
+    eq(is_magic([[3, 2, 1], [1, 3, 2], [2, 1, 3]]), False)
+    # rows all equal 6, diagonals 6 and 6, but the columns are wrong
     eq(is_magic([[1, 2, 3], [1, 2, 3], [1, 2, 3]]), False)
-    # diagonals OK, a row is wrong
+    # columns all equal 6, diagonals 6 and 6, but the rows are wrong
+    eq(is_magic([[1, 1, 1], [2, 2, 2], [3, 3, 3]]), False)
+    # rows and columns all equal 2, but both diagonals equal 4
     eq(is_magic([[1, 0, 1], [0, 2, 0], [1, 0, 1]]), False)
 
 
@@ -60,6 +67,12 @@ def test_is_perfect_magic():
     eq(is_perfect_magic([[1]]), True)
     eq(is_perfect_magic([[2, 7, 6], [9, 5, 1], [4, 3, 9]]), False)
     eq(is_perfect_magic([[0, 5, 10], [5, 5, 5], [10, 5, 0]]), False)
+    # a permutation of 1..4 that is NOT magic
+    eq(is_perfect_magic([[1, 2], [3, 4]]), False)
+    # out-of-range values must be refused, not crash or wrap around
+    eq(is_perfect_magic([[0]]), False)
+    eq(is_perfect_magic([[2]]), False)
+    eq(is_perfect_magic([[-1]]), False)
 
 
 def test_matrix_not_modified():

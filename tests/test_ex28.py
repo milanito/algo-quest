@@ -5,6 +5,7 @@ Run them with:  python algo.py test 28
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 28
@@ -101,3 +102,9 @@ def test_bonus_kth_in_matrix():
     flat = sorted(v for row in M for v in row)
     for k in range(1, 17):
         eq(kth_in_matrix(M, k), flat[k - 1])
+def test_search_rows_uses_binary_search_on_each_row():
+    rows, cols = 8, 4096
+    G = [Spy([i + j for j in range(cols)]) for i in range(rows)]
+    eq(search_rows(G, 10 ** 9), False)
+    total = sum(r.reads for r in G)
+    fits(total, rows * (2 * 13 + 6), "cells read (about log2(cols) per row)")

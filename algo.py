@@ -91,7 +91,7 @@ def started(ex):
 # ----------------------------------------------------------------------------- map
 def cmd_status():
     ids = vault.ids()
-    done = [i for i in ids if progress.is_passed(i)]
+    done = [i for i in ids if progress.passed_clean(i)]
     bar_w = 30
     fill = int(bar_w * len(done) / len(ids))
     print()
@@ -103,7 +103,9 @@ def cmd_status():
         print("  " + bold("Chapter %d — %s" % (chap["n"], chap["name"])) + dim("   " + chap["tagline"]))
         for i in chap["exercises"]:
             e = vault.entry(i)
-            if progress.is_passed(i):
+            if progress.passed_with_loan(i):
+                mark = cyan("🔗")
+            elif progress.is_passed(i):
                 mark = green("✅")
             elif started(i):
                 mark = yellow("🟡")
@@ -118,7 +120,9 @@ def cmd_status():
         print("  ▶ Next quest: " + bold("exercises/%s/README.md" % progress.exercise_dir(nxt).name))
         print("    Test it with  " + cyan("python algo.py test %d" % nxt) + "   —   stuck? " + cyan("python algo.py hint %d" % nxt))
     print()
-    print(dim("  ⬜ not started   🟡 started   ✅ passed.   Nobody finishes everything in class: that's normal!"))
+    print(dim("  ⬜ not started   🟡 started   ✅ passed   🔗 passed with a library loan"))
+    print(dim("  (a 🔗 exercise does not count for your rank until the earlier exercise it borrowed from passes.)"))
+    print(dim("  Nobody finishes everything in class: that's normal!"))
     print()
 
 
@@ -170,8 +174,12 @@ def run_one(ex, quiet_header=False):
             if t["outcome"] == "passed":
                 print("  %s %s" % (green("🎁"), label))
             else:
-                msg = t["message"].splitlines()[0] if t["message"] else ""
-                print("  %s %s  %s" % (dim("··"), label, dim(msg if msg.startswith("TODO") else "(not passing yet)")))
+                msg = t["message"] or ""
+                if msg.startswith("TODO"):
+                    print("  %s %s  %s" % (dim("··"), label, dim(msg.splitlines()[0])))
+                else:
+                    print("  %s %s  %s" % (yellow("··"), label, dim("(not passing yet)")))
+                    print(textwrap.indent(msg, "       "))
 
     npass = sum(1 for t in required if t["outcome"] == "passed")
     print()
@@ -195,6 +203,8 @@ def run_one(ex, quiet_header=False):
         print(yellow("  🧰 Toolbox check — it works, but the exam would not accept:"))
         for line, msg in problems[:8]:
             print("     line %d: %s" % (line, msg))
+        if len(problems) > 8:
+            print("     ... and %d more." % (len(problems) - 8))
         print(dim("     (Same result with the allowed tools = full marks. Try again without them!)"))
     return ok
 

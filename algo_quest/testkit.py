@@ -126,3 +126,90 @@ def raises(f, *args):
     finally:
         _LAST["expect"] = False
     raise AssertionError("%s\n   returned normally, but it should `raise Exception(...)` here" % _LAST["call"])
+
+
+# ----------------------------------------------------------------------------- source checks
+# A few statements make promises about HOW the code is written ("one loop",
+# "no other list"). Counting reads cannot prove that, so these helpers read the
+# source of the function (the student's, or the reference one in teacher mode).
+def _function_node(ex, name):
+    import ast
+    from . import progress, vault
+
+    if loader.solutions_mode():
+        source = vault.entry(ex)["solution"]
+    else:
+        source = progress.exercise_file(ex).read_text(encoding="utf-8")
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.FunctionDef) and node.name == name:
+            return node
+    raise AssertionError("function `%s` not found in the exercise file" % name)
+
+
+def _walk_no_defs(node):
+    import ast
+
+    for child in ast.iter_child_nodes(node):
+        if isinstance(child, (ast.FunctionDef, ast.Lambda)):
+            continue
+        yield child
+        for sub in _walk_no_defs(child):
+            yield sub
+
+
+def calls_in(ex, name):
+    """Names of everything called inside the function (f(...) -> 'f', x.f(...) -> 'f')."""
+    import ast
+
+    found = set()
+    for n in _walk_no_defs(_function_node(ex, name)):
+        if isinstance(n, ast.Call):
+            f = n.func
+            if isinstance(f, ast.Name):
+                found.add(f.id)
+            elif isinstance(f, ast.Attribute):
+                found.add(f.attr)
+    return found
+
+
+def creates_list(ex, name):
+    """True if the function writes a list literal ([] or [a, b]) or calls append / new_list."""
+    import ast
+
+    for n in _walk_no_defs(_function_node(ex, name)):
+        if isinstance(n, ast.List):
+            return True
+    return bool(calls_in(ex, name) & {"append", "new_list", "list", "extract"})
+
+
+def pops_with_argument(ex, name):
+    import ast
+
+    for n in _walk_no_defs(_function_node(ex, name)):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "pop" and n.args:
+            return True
+    return False
+
+
+def loops_over(ex, name, param=0):
+    """Number of OUTERMOST loops of the function that mention its `param`-th parameter."""
+    import ast
+
+    node = _function_node(ex, name)
+    var = node.args.args[param].arg
+
+    def mentions(loop):
+        return any(isinstance(x, ast.Name) and x.id == var for x in ast.walk(loop))
+
+    def count(parent):
+        total = 0
+        for child in ast.iter_child_nodes(parent):
+            if isinstance(child, (ast.FunctionDef, ast.Lambda)):
+                continue
+            if isinstance(child, (ast.For, ast.While)) and mentions(child):
+                total += 1
+            else:
+                total += count(child)
+        return total
+
+    return count(node)

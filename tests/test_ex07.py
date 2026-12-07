@@ -5,6 +5,7 @@ Run them with:  python algo.py test 7
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 7
@@ -72,3 +73,6 @@ def test_bonus_palindrome_stops_early_and_keeps_list():
     eq(is_palindrome(L), False)
     fits(L.reads, 6, "list elements read")
     check(L.writes == 0, "is_palindrome must not modify the list")
+def test_no_other_list_is_created():
+    check(not creates_list(EX, "reverse"),
+          "reverse must work IN PLACE: no [] / append / new list is allowed inside it")

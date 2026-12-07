@@ -48,15 +48,31 @@ def was_ever_passed(ex):
     return str(int(ex)) in _load()["passed"]
 
 
-def mark_passed(ex):
+def mark_passed(ex, loan=False):
+    """Remember that exercise `ex` passes. loan=True: it only passed thanks to a borrowed reference."""
     data = _load()
     data["passed"][str(int(ex))] = file_hash(ex)
+    data.setdefault("loans", {})
+    if loan:
+        data["loans"][str(int(ex))] = True
+    else:
+        data["loans"].pop(str(int(ex)), None)
     _save(data)
+
+
+def passed_with_loan(ex):
+    return is_passed(ex) and bool(_load().get("loans", {}).get(str(int(ex))))
+
+
+def passed_clean(ex):
+    """Passed using only your own code (no library loan): this is what counts for your rank."""
+    return is_passed(ex) and not passed_with_loan(ex)
 
 
 def mark_failed(ex):
     data = _load()
     data["passed"].pop(str(int(ex)), None)
+    data.setdefault("loans", {}).pop(str(int(ex)), None)
     _save(data)
 
 
@@ -71,4 +87,4 @@ def use_hint(ex, level):
 
 
 def passed_count():
-    return sum(1 for k in _load()["passed"] if is_passed(int(k)))
+    return sum(1 for k in _load()["passed"] if passed_clean(int(k)))

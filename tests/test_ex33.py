@@ -5,6 +5,7 @@ Run them with:  python algo.py test 33
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 33
@@ -45,7 +46,8 @@ def test_step_matches_reference_on_many_numbers():
 
 def test_repdigits_are_forbidden():
     for n in (0, 1111, 2222, 9999):
-        raises(kaprekar_step, n)
+        e = raises(kaprekar_step, n)
+        check(str(e) == "repdigit", 'the message must be exactly "repdigit", you wrote %r' % str(e))
 
 
 def test_sequence():

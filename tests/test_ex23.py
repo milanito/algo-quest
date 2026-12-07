@@ -5,6 +5,7 @@ Run them with:  python algo.py test 23
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 23
@@ -99,3 +100,11 @@ def test_bonus_kth_smallest():
         L = [rnd.randint(0, 30) for _ in range(rnd.randint(1, 30))]
         k = rnd.randint(0, len(L) - 1)
         eq(kth_smallest(list(L), k), sorted(L)[k])
+def test_bonus_kth_smallest_does_not_sort_everything():
+    import random as _r
+    n = 6000
+    values = list(range(n))
+    _r.Random(1).shuffle(values)
+    L, c = counted(values)
+    eq(kth_smallest(L, n // 2), n // 2)
+    fits(c.n, 12 * n, "comparisons (sorting everything would need about 20 n)")

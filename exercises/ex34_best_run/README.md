@@ -38,7 +38,7 @@ None
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 34` warns you if you drift away from the toolbox (it never blocks you).
@@ -62,6 +62,8 @@ left at the end, if a majority exists?
 
 BONUS  max_run_bounds(L): the pair (start, end) of indexes (end included) of the first
 run that has the maximum sum (smallest start, then smallest end on ties).
+Careful: a run whose sum is exactly 0 can still be extended to the left of a bigger
+start, so [0, 5] gives (0, 1), not (1, 1).
 
 ---
 

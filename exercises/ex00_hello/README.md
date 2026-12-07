@@ -19,7 +19,7 @@ This first exercise teaches the ROUTINE you will repeat for every quest:
    3. Run   python algo.py test 0   and read what it tells you.
    4. Stuck?   python algo.py hint 0      Passed?   python algo.py debrief 0
 
-Now write two functions:
+Now write two functions (plus a bonus one for your Solo Corner):
 
    shelf_size(shelf)   returns the number of books on the shelf
                        (a shelf is a Python list, e.g. [12, 7, 7, 30]).
@@ -40,7 +40,7 @@ Now write two functions:
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 0` warns you if you drift away from the toolbox (it never blocks you).

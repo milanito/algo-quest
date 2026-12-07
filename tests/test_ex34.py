@@ -5,6 +5,7 @@ Run them with:  python algo.py test 34
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 34
@@ -118,3 +119,7 @@ def test_bonus_bounds():
     eq(max_run_bounds([-5, -2, -9]), (1, 1))
     eq(max_run_bounds([5]), (0, 0))
     eq(max_run_bounds([1, -1, 1]), (0, 0))
+    eq(max_run_bounds([0, 5]), (0, 1))
+    eq(max_run_bounds([0, 0]), (0, 0))
+    eq(max_run_bounds([3, -3, 3]), (0, 0))
+    eq(max_run_bounds([-1, 0, 0, 5, -9]), (1, 3))

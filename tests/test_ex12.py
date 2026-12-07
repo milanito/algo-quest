@@ -5,6 +5,7 @@ Run them with:  python algo.py test 12
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 12
@@ -70,3 +71,12 @@ def test_bonus_cumulative():
     eq(cumulative([5, 3, 3, 1]), [5, 8, 11, 12])
     eq(cumulative([]), [])
     eq(cumulative([0, 0, 2]), [0, 0, 2])
+def test_one_loop_reads_the_list():
+    check(loops_over(EX, "histogram") <= 1, "read L with ONE loop: no second pass over L is needed")
+
+
+def test_bonus_cumulative_is_a_new_list_and_input_untouched():
+    H = [5, 3, 3, 1]
+    C = cumulative(H)
+    unchanged([5, 3, 3, 1], H, "histogram H")
+    check(C is not H, "cumulative must return a NEW list")

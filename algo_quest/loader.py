@@ -23,11 +23,13 @@ def load_student(ex):
     name = "exercises.%s" % path.stem
     if name in sys.modules:
         return sys.modules[name]
-    spec = importlib.util.spec_from_file_location(name, str(path))
-    mod = importlib.util.module_from_spec(spec)
+    # compile from the source text: never trust a stale .pyc (same size, same second)
+    mod = types.ModuleType(name)
+    mod.__file__ = str(path)
     sys.modules[name] = mod
     try:
-        spec.loader.exec_module(mod)
+        source = path.read_text(encoding="utf-8")
+        exec(compile(source, str(path), "exec"), mod.__dict__)
     except BaseException:
         sys.modules.pop(name, None)
         raise

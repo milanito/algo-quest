@@ -42,7 +42,7 @@ Write (using histogram from exercise 12 — already imported):
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 13` warns you if you drift away from the toolbox (it never blocks you).
@@ -52,7 +52,7 @@ Write (using histogram from exercise 12 — already imported):
 Your histogram from exercise 12 does the heavy lifting (size 256 this time). To
 use it you must first turn the characters into integers: a small translation step
 with ord. And min_max_positions from exercise 04 would find the champion...
-(but careful about the tie rule!).
+(min_max_positions returns the FIRST maximum, which is exactly the smallest code on a tie).
 
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 

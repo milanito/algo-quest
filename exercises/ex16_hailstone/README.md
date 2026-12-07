@@ -17,7 +17,8 @@ until it reaches 1 (the sequence includes both n and the final 1).
 
   hailstone(n)          the list of the whole sequence.
   hailstone_length(n)   how many numbers it contains (without building a list).
-  hailstone_peak(n)     the highest value reached. Reuse min_max_positions (ex 04)
+  hailstone_peak(n)     the highest value reached. Reuse min_max_positions (ex 04: it
+                        returns the pair (position of the min, position of the max))
                         on the list from hailstone.
   longest_hailstone(N)  the starting number in [1, N] with the longest sequence
                         (the smallest one on a tie).
@@ -40,7 +41,7 @@ until it reaches 1 (the sequence includes both n and the final 1).
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 16` warns you if you drift away from the toolbox (it never blocks you).
@@ -60,7 +61,9 @@ a termination proof?
 ## 🎒 Solo corner — on your own, at home, after the debrief
 
 BONUS  steps_to_reach(n, target): number of steps before the sequence of n first
-hits `target`, or -1 if it never does (stop as soon as you reach 1).
+hits `target`, or -1 if it never does (stop as soon as you reach 1, but a target
+of 1 IS reachable). Examples: steps_to_reach(6, 16) is 4, steps_to_reach(6, 6) is 0,
+steps_to_reach(6, 1) is 8, steps_to_reach(6, 7) is -1.
 
 ---
 

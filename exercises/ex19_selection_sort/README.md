@@ -17,7 +17,10 @@ Write, IN PLACE (return nothing):
                             (the first one on a tie). start < len(L).
   selection_sort(L)         for each position i from the left, put the smallest of
                             the remaining elements there, using ONE swap per
-                            position at most. No more than len(L) - 1 swaps.
+                            position at most. No more than len(L) - 1 swaps. Always scan the whole rest of
+                            the list to look for the minimum (n(n-1)/2 comparisons, even
+                            if the list is already sorted: that is the cost profile of
+                            this algorithm).
 ```
 
 ## 🧪 Examples
@@ -33,7 +36,7 @@ Write, IN PLACE (return nothing):
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 19` warns you if you drift away from the toolbox (it never blocks you).

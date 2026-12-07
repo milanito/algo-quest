@@ -5,6 +5,7 @@ Run them with:  python algo.py test 32
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 32
@@ -91,3 +92,4 @@ def test_bonus_best_value_3():
     eq(best_value_3([5, 4, 3], [10, 7, 6], 3), 6)
     eq(best_value_3([5, 4, 3], [10, 7, 6], 1), 0)
     eq(best_value_3([1, 1, 1, 1], [1, 2, 3, 4], 3), 9)
+    eq(best_value_3([1, 1, 1, 1], [4, 3, 2, 1], 3), 9)

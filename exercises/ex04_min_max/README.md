@@ -35,7 +35,7 @@ Exception: empty list
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 4` warns you if you drift away from the toolbox (it never blocks you).
@@ -45,7 +45,7 @@ Exception: empty list
 Exercises 01-03 looked for a KNOWN value. Here we look for an UNKNOWN one:
 the best candidate so far is remembered (by its position!) and challenged by
 every new element. You will call min_max_positions many times later:
-hailstones (ex 16), counting sort (ex 14), the sorting guild (ex 19), the grand median (ex 36).
+hailstones (ex 16) and counting sort (ex 14); the same "remember the best candidate" idea returns in selection sort (ex 19).
 
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 

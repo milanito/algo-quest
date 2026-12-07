@@ -22,8 +22,12 @@ def _resolve(ex, name, reference_only):
 
 def _make(reference_only):
     def previous(ex, name):
+        cache = []  # resolved once per process: resolving hashes files and reads the disk
+
         def wrapper(*args, **kwargs):
-            return _resolve(ex, name, reference_only)(*args, **kwargs)
+            if not cache:
+                cache.append(_resolve(ex, name, reference_only))
+            return cache[0](*args, **kwargs)
 
         wrapper.__name__ = name
         wrapper.__doc__ = "`%s` borrowed from exercise %02d" % (name, int(ex))

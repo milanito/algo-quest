@@ -19,7 +19,7 @@ A and B are two sorted lists (increasing, duplicates allowed, either may be empt
                           For an odd total both are the same middle value; for an even
                           total they are the two middle values. Raise Exception("no elements")
                           if both lists are empty.
-  kth_of_two(A, B, k)     the element of rank k (k = 0 is the smallest) of the union,
+  kth_of_two(A, B, k)     the element of rank k (k = 0 is the smallest, 0 <= k < len(A) + len(B)) of the union,
                           WITHOUT building it: at most about 4 x log2(len(A) + len(B)) + 20
                           reads of A and B in total (a Spy is watching!).
   median_two(A, B)        the same pair as median_slow, using kth_of_two twice.
@@ -42,7 +42,7 @@ A and B are two sorted lists (increasing, duplicates allowed, either may be empt
 
 ## 📏 Rules
 
-- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`.
+- Allowed: `len`, `range`, `append`, `pop()` with no argument, tuples, `raise Exception("...")`, `print`, `ord`, `chr`, `abs`.
 - Not allowed: `sorted`/`min`/`max`/`sum`, slicing `L[a:b]`, list operators (`+`, `*`, `==`), `x in L`,
   comprehensions, dictionaries, sets, imports. The point is the **algorithm**, not Python tricks.
   `python algo.py test 36` warns you if you drift away from the toolbox (it never blocks you).

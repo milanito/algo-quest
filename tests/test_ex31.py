@@ -5,6 +5,7 @@ Run them with:  python algo.py test 31
 import pytest  # noqa: F401
 from algo_quest.testkit import (  # noqa: F401
     fn, eq, is_none, check, fits, unchanged, module_of, raises, Spy, counted, plain,
+    calls_in, creates_list, pops_with_argument, loops_over,
 )
 
 EX = 31
@@ -64,7 +65,7 @@ def test_a_queue_only_log_needs_two_items_inside():
     eq(classify(L), "both")
 
 
-def test_long_logs_are_linear():
+def test_long_logs():
     n = 40000
     log = [("in", i) for i in range(n)] + [("out", i) for i in range(n)]
     eq(classify(log), "queue")
@@ -117,3 +118,6 @@ def test_bonus_min_on_top():
     eq(min_on_top([("in", 5), ("in", 3), ("out", 3), ("out", 5)]), 3)
     eq(min_on_top([("in", 5), ("in", 9), ("out", 9)]), 5)
     eq(min_on_top([("in", 4), ("out", 4)]), 4)
+def test_queue_does_not_remove_from_the_front():
+    check(not pops_with_argument(EX, "simulate_queue"),
+          "simulate_queue must not use pop(0): keep a `head` index instead (and pop(0) is O(n))")
