@@ -87,3 +87,7 @@ def test_bonus_rotate_left():
     L = []
     rotate_left(L)
     eq(L, [], what="list after")
+def test_bonus_rotate_two_elements():
+    L = [1, 2]
+    rotate_left(L)
+    eq(L, [2, 1], what="list after")
