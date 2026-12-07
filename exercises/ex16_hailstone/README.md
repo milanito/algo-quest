@@ -53,6 +53,10 @@ until it reaches 1 (the sequence includes both n and the final 1).
 min_max_positions (ex 04) finds the peak. The champion-with-tie-rule pattern
 (ex 13) finds the best starting number. Each function builds on the previous one.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `min_max_positions(L)` (exercise 04): (position of the first minimum, position of the first maximum). Raise Exception("empty list") if L is empty.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Predict by hand the sequence of 7. Who found the peak first? Then discuss: why

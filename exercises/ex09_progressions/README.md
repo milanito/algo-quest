@@ -64,6 +64,8 @@ Same skeleton as is_sorted (ex 05): a rule that must hold for every neighbour
 a relation that uses a REFERENCE value (the ratio) or TWO previous cells.
 check_lucas will meet Fibonacci again right here (bonus)!
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 For `arithmetic`: what is the ratio? When can you compute it? Is the answer 0

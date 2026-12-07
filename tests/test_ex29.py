@@ -28,7 +28,10 @@ GLIDER = [[0, 1, 0, 0, 0],
 
 
 def test_blinker():
-    eq(next_generation(BLINK_H), BLINK_V)
+    G = [list(r) for r in BLINK_H]
+    R = next_generation(G)
+    unchanged(BLINK_H, G)  # first of all: the input must not be modified
+    eq(R, BLINK_V)
     eq(next_generation(BLINK_V), BLINK_H)
 
 

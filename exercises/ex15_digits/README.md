@@ -54,6 +54,10 @@ Chapter 3 turned characters into integers. Here integers become lists of digits,
 so ALL your list tools (is_palindrome from ex 07, histogram from ex 12...) work
 on numbers too. Changing the representation of data is a major algorithmic trick.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `is_palindrome(L)` (exercise 07): True if L reads the same in both directions.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 What do 1204 // 10 and 1204 % 10 give? Repeat it on paper until you reach 0 and

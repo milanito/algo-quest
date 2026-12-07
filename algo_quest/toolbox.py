@@ -40,10 +40,33 @@ def _list_names(tree):
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "append":
             if isinstance(node.func.value, ast.Name):
                 names.add(node.func.value.id)
+    # aliases: M = L  (L being a list) makes M a list too
+    for _ in range(2):
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assign) and isinstance(node.value, ast.Name) and node.value.id in names:
+                for t in node.targets:
+                    if isinstance(t, ast.Name):
+                        names.add(t.id)
     # parameters that are used like lists: A[i] or len(A) (but not text[i] given to ord / chr)
     if isinstance(tree, ast.FunctionDef):
         params = set(a.arg for a in tree.args.args)
-        names.update(p for p in params if p[:1].isupper())  # course convention: L, A, B, M... are lists
+        numeric = set()  # parameters used as numbers: range(.. N ..), N - 1, N // 2, N < x ...
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "range":
+                for a in node.args:
+                    for sub in ast.walk(a):
+                        if isinstance(sub, ast.Name):
+                            numeric.add(sub.id)
+            elif isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Sub, ast.Div, ast.FloorDiv, ast.Mod, ast.Pow)):
+                for sub in ast.walk(node):
+                    if isinstance(sub, ast.Name):
+                        numeric.add(sub.id)
+            elif isinstance(node, ast.Compare) and any(isinstance(o, (ast.Lt, ast.Gt, ast.LtE, ast.GtE)) for o in node.ops):
+                for sub in ast.walk(node):
+                    if isinstance(sub, ast.Name):
+                        numeric.add(sub.id)
+        # course convention: capitalised parameters (L, A, B, M...) are lists, unless used as numbers
+        names.update(p for p in params if p[:1].isupper() and p not in numeric)
         texty = set()
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("ord", "chr"):
@@ -57,6 +80,11 @@ def _list_names(tree):
             elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "len":
                 if node.args and isinstance(node.args[0], ast.Name) and node.args[0].id in params and node.args[0].id not in texty:
                     names.add(node.args[0].id)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Name) and node.value.id in names:
+            for t in node.targets:
+                if isinstance(t, ast.Name):
+                    names.add(t.id)
     return names
 
 
@@ -86,8 +114,20 @@ def check_source(source, extra_allowed=()):
     scope = _scope_lists(tree)
     problems = []
     current = {"lists": set()}
+    # functions of this file that return a list (so that f(x) == L can be recognised)
+    list_funcs = set(LIST_MAKERS) | {"histogram", "char_histogram"}
+    for fn_node in ast.walk(tree):
+        if isinstance(fn_node, ast.FunctionDef):
+            inner = _list_names(fn_node)
+            for r in ast.walk(fn_node):
+                if isinstance(r, ast.Return) and r.value is not None and (
+                        isinstance(r.value, (ast.List, ast.ListComp)) or (
+                            isinstance(r.value, ast.Name) and r.value.id in inner)):
+                    list_funcs.add(fn_node.name)
 
     def is_list(o):
+        if isinstance(o, ast.Call) and isinstance(o.func, ast.Name) and o.func.id in list_funcs:
+            return True
         return isinstance(o, LIST_LIKE) or (isinstance(o, ast.Name) and o.id in current["lists"])
 
     def add(node, msg):
@@ -129,6 +169,8 @@ def check_source(source, extra_allowed=()):
             ) and sum(1 for o in operands if is_list(o) and not isinstance(o, ast.Tuple)) >= (
                     1 if any(isinstance(o, ast.List) for o in operands) else 2):
                 add(node, "comparing lists with ==/!= is not allowed")
+        elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+            add(node, "`/` gives a float: use `//` for an integer division")
         elif isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Mult)):
             if is_list(node.left) or is_list(node.right):
                 add(node, "operators (+, *) on lists are not allowed")

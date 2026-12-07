@@ -73,7 +73,7 @@ def test_replace_x_by_x():
 def test_replace_does_not_create_lists():
     L = Spy([1, 2, 1, 2])
     replace_all(L, 1, 9)
-    eq(L.plain(), [9, 2, 9, 2])
+    eq(L.plain(), [9, 2, 9, 2], what="list after")
     check(L.appends == 0 and L.pops == 0, "replace_all must modify the list in place: no append / pop needed")
 
 

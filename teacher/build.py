@@ -122,6 +122,26 @@ def paragraphs(text):
     return textwrap.dedent(text).strip("\n")
 
 
+MODS = {}
+
+
+def borrowed_box(m):
+    """List of the functions imported from earlier exercises, with their signature and one line."""
+    lines = []
+    for ex, name in re.findall(r'previous\((\d+), "(\w+)"\)', m.STARTER):
+        src = MODS[int(ex)].STARTER
+        mm = re.search(r"def %s\(([^)]*)\):\n\s+\"\"\"(.*?)\"\"\"" % name, src, flags=re.S)
+        doc = " ".join(mm.group(2).split()) if mm else ""
+        if doc.startswith("BONUS:"):
+            doc = doc[6:].strip()
+        sig = "%s(%s)" % (name, mm.group(1) if mm else "...")
+        lines.append("- `%s` (exercise %02d): %s" % (sig, int(ex), doc))
+    if not lines:
+        return ""
+    return ("**Functions borrowed from earlier exercises** (the file imports them for you; "
+            "if yours does not pass yet, the reference version is lent to you):\n\n" + "\n".join(lines))
+
+
 def readme_md(m):
     n = m.ID
     chap = CHAPTERS[m.CHAPTER]
@@ -147,7 +167,7 @@ def readme_md(m):
         "## 🎯 Mission", "", "```text", paragraphs(m.MISSION), "```", "",
         "## 🧪 Examples", "", "```text", paragraphs(m.EXAMPLES), "```", "",
         "## 📏 Rules", "", "\n".join(rules), "",
-        "## 🔗 Link with what you already built", "", paragraphs(m.LINK), "",
+        "## 🔗 Link with what you already built", "", paragraphs(m.LINK), "", borrowed_box(m), "",
         "## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard", "", paragraphs(m.TEAM), "",
         "## 🎒 Solo corner — on your own, at home, after the debrief", "", paragraphs(m.SOLO), "",
         "---", "",
@@ -167,6 +187,7 @@ def func_names(code):
 def main():
     srcs = sorted((ROOT / "teacher" / "src").glob("ex*.py"))
     mods = [load_src(p) for p in srcs]
+    MODS.update({m.ID: m for m in mods})
     ids = [m.ID for m in mods]
     assert ids == sorted(set(ids)), "duplicate or unsorted ids: %s" % ids
     for old in (ROOT / "exercises").glob("ex*"):

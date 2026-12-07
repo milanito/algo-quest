@@ -18,44 +18,44 @@ is_palindrome = fn(EX, "is_palindrome")
 def test_odd_length():
     L = [1, 2, 3, 4, 5]
     is_none(reverse(L))
-    eq(L, [5, 4, 3, 2, 1])
+    eq(L, [5, 4, 3, 2, 1], what="list after")
 
 
 def test_even_length():
     L = [1, 2, 3, 4]
     reverse(L)
-    eq(L, [4, 3, 2, 1])
+    eq(L, [4, 3, 2, 1], what="list after")
 
 
 def test_tiny_lists():
     L = []
     reverse(L)
-    eq(L, [])
+    eq(L, [], what="list after")
     L = [7]
     reverse(L)
-    eq(L, [7])
+    eq(L, [7], what="list after")
     L = [1, 2]
     reverse(L)
-    eq(L, [2, 1])
+    eq(L, [2, 1], what="list after")
 
 
 def test_reversing_twice_gives_the_original():
     L = [4, 8, 15, 16, 23, 42]
     reverse(L)
     reverse(L)
-    eq(L, [4, 8, 15, 16, 23, 42])
+    eq(L, [4, 8, 15, 16, 23, 42], what="list after")
 
 
 def test_strings():
     L = ["a", "b", "c"]
     reverse(L)
-    eq(L, ["c", "b", "a"])
+    eq(L, ["c", "b", "a"], what="list after")
 
 
 def test_really_in_place_no_other_list():
     L = Spy(list(range(1000)))
     reverse(L)
-    eq(L.plain(), list(range(999, -1, -1)))
+    eq(L.plain(), list(range(999, -1, -1)), what="list after")
     check(L.appends == 0 and L.pops == 0, "reverse must not use append/pop: the list is modified in place")
     fits(L.writes, 1000 + 2, "writes into the list (each element should move once)")
 

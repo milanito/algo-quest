@@ -46,6 +46,10 @@ False
 when we only need IF. is_present_slow reuses it; is_present beats it.
 (Later, in ex 17, the same "have I already seen this?" question will detect cycles.)
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `count(x, L)` (exercise 01): Return the number of occurrences of x in L (L is not modified).
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Estimate: if the book is in the list, how many elements do you read ON AVERAGE

@@ -49,6 +49,10 @@ index_of_min is min_max_positions (ex 04) limited to a part of the list. swap
 (ex 06) is again your tool. And you can compare with insertion sort (ex 18): same
 result, a very different cost profile.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `swap(L, i, j)` (exercise 06): Exchange L[i] and L[j], in place. Returns nothing.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Sort [3, 1, 2, 4] by hand with each algorithm (insertion vs selection). Count

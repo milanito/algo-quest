@@ -56,6 +56,10 @@ swap (ex 06) does the moving. The "three zones" idea extends the histogram (ex 1
 with positions. And quick_sort is merge_sort's cousin: instead of splitting
 blindly and merging carefully, it splits carefully and needs no merge.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `swap(L, i, j)` (exercise 06): Exchange L[i] and L[j], in place. Returns nothing.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Draw the list as three coloured zones (smaller / equal / bigger) plus a fourth

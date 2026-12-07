@@ -56,6 +56,8 @@ IMPLEMENT their behaviour yourself and compare it to a log. You also practise
 reading a specification with tuples: the same tuples (a, b) you already use for
 positions.
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 This is an exam-style question: "write an algorithm that tells whether a

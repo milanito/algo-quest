@@ -51,6 +51,12 @@ for f in sorted((ROOT / "exercises").glob("ex*/ex*.py")):
             if "NotImplementedError" not in ast.dump(node):
                 errors.append("%s: %s is not a TODO stub" % (f.name, node.name))
 
+# 5. reference solutions never get a toolbox warning
+from algo_quest import toolbox, vault  # noqa: E402
+for ex in vault.ids():
+    for line, msg in toolbox.check_source(vault.entry(ex)["solution"]):
+        errors.append("ex%02d reference solution, line %d: toolbox warning: %s" % (ex, line, msg))
+
 print("%d problem(s)" % len(errors))
 for e in errors:
     print(" -", e)

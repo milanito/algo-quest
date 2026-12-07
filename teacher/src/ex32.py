@@ -20,7 +20,8 @@ The customer's budget is a positive integer.
   max_books(prices, budget)   now the customer may CHOOSE any books: the largest number of
                               books that fit in the budget altogether. (Think: which
                               books would you pick? No sort function is available, but
-                              counting_sort from ex 14 is yours!)
+                              counting_sort(L, size) from ex 14 is yours: it sorts values in [0, size-1],
+                              so size must be the biggest price + 1.)
   cheapest_basket(prices, k)  the smallest total price of k different books of the list
                               (k <= len(prices)).
 '''

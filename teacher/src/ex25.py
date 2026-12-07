@@ -217,6 +217,9 @@ def test_is_perfect_magic():
     eq(is_perfect_magic([[0, 5, 10], [5, 5, 5], [10, 5, 0]]), False)
     # a permutation of 1..4 that is NOT magic
     eq(is_perfect_magic([[1, 2], [3, 4]]), False)
+    # magic, right total n*n*(n*n+1)/2, every value in range... but values repeated
+    eq(is_perfect_magic([[5, 5, 5], [5, 5, 5], [5, 5, 5]]), False)
+    eq(is_perfect_magic([[16, 3, 2, 13], [3, 10, 11, 10], [11, 6, 7, 10], [4, 15, 14, 1]]), False)
     # out-of-range values must be refused, not crash or wrap around
     eq(is_perfect_magic([[0]]), False)
     eq(is_perfect_magic([[2]]), False)
@@ -234,6 +237,7 @@ def test_bonus_magic_constant():
     eq(magic_constant(3), 15)
     eq(magic_constant(4), 34)
     eq(magic_constant(5), 65)
+    check(type(magic_constant(3)) is int, "magic_constant must return an integer (15), not a float (15.0): use // for the division")
 '''
 
 HINTS = [

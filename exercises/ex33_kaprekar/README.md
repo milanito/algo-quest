@@ -56,6 +56,13 @@ It chains int_to_digits and digits_to_int (ex 15), counting_sort (ex 14) and the
 stopping logic of hailstone and happy numbers (ex 16, 17): a process that repeats a
 function until something stabilises. This is the "fixed point" version.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `int_to_digits(n)` (exercise 15): Digits of n, units first. 0 -> [0].
+- `digits_to_int(D)` (exercise 15): Number whose digits are D (units first). [] -> 0.
+- `counting_sort(L, size)` (exercise 14): New sorted list. Values of L are in [0, size - 1].
+- `histogram(L, size)` (exercise 12): H[v] = number of occurrences of v in L (0 <= v < size). One pass over L.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Padding! The number 0099 has digits 0, 0, 9, 9. What does int_to_digits(99) give?

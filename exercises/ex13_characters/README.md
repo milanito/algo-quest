@@ -56,6 +56,10 @@ use it you must first turn the characters into integers: a small translation ste
 with ord. And min_max_positions from exercise 04 would find the champion...
 (min_max_positions returns the FIRST maximum, which is exactly the smallest code on a tie).
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `histogram(L, size)` (exercise 12): H[v] = number of occurrences of v in L (0 <= v < size). One pass over L.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Discuss: the star character is the one with the highest counter. In which order

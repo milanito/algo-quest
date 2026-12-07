@@ -57,6 +57,8 @@ Exercise 02 stopped as soon as it FOUND something. Here you stop as soon as you
 find a COUNTER-EXAMPLE. Same idea, seen from the other side. Sorted lists are
 the stars of Chapter 5, so is_sorted will be handy to check your own work.
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Question to settle BEFORE coding: to prove that a list is NOT sorted, how many

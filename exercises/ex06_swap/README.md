@@ -51,6 +51,8 @@ insertion sort (18), selection sort (19), partition (23)...
 Write it once, write it well. (Remember the temp-variable trick: you cannot
 overwrite L[i] before you saved it!)
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Use two glasses: one with water, one with juice. How do you swap their contents
@@ -61,6 +63,7 @@ Write the steps on paper (3 lines), THEN code.
 
 BONUS  rotate_left(L): in place, the first element goes to the end and all the
 others move one step to the left. [1, 2, 3, 4] becomes [2, 3, 4, 1].
+[] stays [] (nothing to do, no error).
 (You'll need this shifting idea for sorted lists soon.)
 
 ---

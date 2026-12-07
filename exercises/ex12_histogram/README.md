@@ -51,6 +51,8 @@ Chapter 2 asked yes/no questions about patterns. Chapter 3 is about COUNTING wit
 a table: instead of calling count(v, L) once per value v (n reads each time!), you
 read L once and update a table of counters. new_list will build your tables.
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 On the whiteboard, simulate histogram([2, 0, 2, 1, 2], 3) step by step: draw the

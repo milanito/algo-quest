@@ -54,8 +54,7 @@ def fn(ex, name):
             raise AssertionError(
                 "%s -> RecursionError: the recursion is too deep for this input.\n"
                 "   Either a base case is missing, or the method is too weak for this input\n"
-                "   (many equal values? a very long chain?): use the method suggested in the statement,\n"
-                "   for example the 3-zone partition or an explicit stack." % shown)
+                "   (many equal values? a very long chain?): use the method suggested in the statement." % shown)
         except Exception as e:  # the student's code crashed
             if _LAST["expect"] and type(e) is Exception:
                 raise  # a deliberate `raise Exception(...)`, asked by the exercise

@@ -55,6 +55,10 @@ Neighbours and borders (ex 27, same in_grid idea, 4 directions now), a matrix of
 booleans like the "seen" table of ex 17, and a STACK in the role the recursion would
 play. The same skeleton solves mazes, paint-bucket tools and connected components.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `new_matrix(rows, cols, val)` (exercise 24): A rows x cols matrix filled with val, every row a different list.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Simulate it on paper with the 4x4 example: write the stack content after each step

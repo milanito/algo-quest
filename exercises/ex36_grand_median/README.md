@@ -56,6 +56,10 @@ the logarithmic one, and the partition idea (ex 23) says "split the data so that
 everything left is below everything right". You will binary search on HOW MANY elements
 to take from A.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `merge(A, B)` (exercise 21): New sorted list with all elements of the sorted lists A and B.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Take k + 1 smallest elements of the union: some i of them come from A, the other j = k + 1 - i

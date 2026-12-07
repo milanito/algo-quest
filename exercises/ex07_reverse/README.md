@@ -47,6 +47,10 @@ Built directly on exercise 06: swap does the exchange, reverse decides WHICH
 pairs to exchange. The exam called this function "mystère" and asked for the
 in-place version (Info-sup 2018).
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `swap(L, i, j)` (exercise 06): Exchange L[i] and L[j], in place. Returns nothing.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Take 7 cards on the table (then 8). Reverse them by swapping two cards at a

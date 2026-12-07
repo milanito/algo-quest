@@ -50,6 +50,10 @@ new_matrix (ex 24) creates the result. The trick of this exercise — a SAFE tes
 function in_grid so you never read outside the matrix — is reused by flood fill
 (ex 30) and the Game of Life (ex 29).
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `new_matrix(rows, cols, val)` (exercise 24): A rows x cols matrix filled with val, every row a different list.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 List the 8 "direction" pairs (di, dj) on paper. Can you enumerate them with two

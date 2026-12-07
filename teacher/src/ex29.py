@@ -50,7 +50,7 @@ wrong result? Find an example with two neighbouring cells where it matters.
 '''
 
 SOLO = r'''
-BONUS  period(G, limit): the smallest p in [1, limit] with evolve(G, p) == G, or 0 if
+BONUS  period(G, limit): the smallest p in [1, limit] where evolve(G, p) gives back exactly G (compare cell by cell!), or 0 if
 none. (The blinker has period 2, the block period 1.)
 '''
 
@@ -166,7 +166,10 @@ GLIDER = [[0, 1, 0, 0, 0],
 
 
 def test_blinker():
-    eq(next_generation(BLINK_H), BLINK_V)
+    G = [list(r) for r in BLINK_H]
+    R = next_generation(G)
+    unchanged(BLINK_H, G)  # first of all: the input must not be modified
+    eq(R, BLINK_V)
     eq(next_generation(BLINK_V), BLINK_H)
 
 

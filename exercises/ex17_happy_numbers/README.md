@@ -52,6 +52,11 @@ int_to_digits (ex 15) splits numbers; new_list (ex 12) builds the "already seen"
 table. The same "remember what you have visited" idea will be used for
 graphs-like problems (ex 30) later on.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `int_to_digits(n)` (exercise 15): Digits of n, units first. 0 -> [0].
+- `new_list(n, val)` (exercise 12): A new list of n elements, all equal to val.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Why must the sequence enter a cycle if it does not reach 1? (Think: how many

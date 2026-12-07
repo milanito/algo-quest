@@ -48,6 +48,7 @@ Write the steps on paper (3 lines), THEN code.
 SOLO = r'''
 BONUS  rotate_left(L): in place, the first element goes to the end and all the
 others move one step to the left. [1, 2, 3, 4] becomes [2, 3, 4, 1].
+[] stays [] (nothing to do, no error).
 (You'll need this shifting idea for sorted lists soon.)
 '''
 
@@ -156,7 +157,7 @@ def test_replace_x_by_x():
 def test_replace_does_not_create_lists():
     L = Spy([1, 2, 1, 2])
     replace_all(L, 1, 9)
-    eq(L.plain(), [9, 2, 9, 2])
+    eq(L.plain(), [9, 2, 9, 2], what="list after")
     check(L.appends == 0 and L.pops == 0, "replace_all must modify the list in place: no append / pop needed")
 
 
