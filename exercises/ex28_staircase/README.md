@@ -53,6 +53,10 @@ binary_search (ex 20) searches one sorted row. But the matrix is sorted in TWO
 directions: with the right starting corner, every comparison eliminates a whole row
 or a whole column. Compare the two approaches!
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `binary_search(L, x)` (exercise 20): True if x is in the sorted list L (about log2(n) reads).
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Take the top-right corner. If it is bigger than x, what can you say about its whole

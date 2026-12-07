@@ -46,6 +46,10 @@ Write, using your merge from exercise 21:
 merge (ex 21) is the engine, insertion/selection (ex 18, 19) are the slow rivals.
 The tests compare the number of comparisons: you will SEE n log n beat n².
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `merge(A, B)` (exercise 21): New sorted list with all elements of the sorted lists A and B.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Draw the tree of calls for a list of 8 elements: how many levels? How many

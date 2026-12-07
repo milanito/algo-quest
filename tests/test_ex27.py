@@ -16,12 +16,13 @@ count_neighbours = fn(EX, "count_neighbours")
 minesweeper = fn(EX, "minesweeper")
 count_isolated = fn(EX, "count_isolated")
 
-G = [[0, 1, 0],
+GRID = [[0, 1, 0],
      [0, 0, 0],
      [1, 0, 0]]
 
 
 def test_in_grid():
+    G = [list(r) for r in GRID]
     eq(in_grid(G, 0, 0), True)
     eq(in_grid(G, 2, 2), True)
     eq(in_grid(G, 3, 0), False)
@@ -33,11 +34,13 @@ def test_in_grid():
 
 
 def test_negative_index_trap():
+    G = [list(r) for r in GRID]
     # Python would read G[-1] silently: the answer must still be False
     eq(in_grid(G, -3, 1), False)
 
 
 def test_count_neighbours():
+    G = [list(r) for r in GRID]
     eq(count_neighbours(G, 1, 1), 2)
     eq(count_neighbours(G, 0, 0), 1)
     eq(count_neighbours(G, 0, 1), 0)
@@ -58,6 +61,7 @@ def test_corner_edge_and_centre():
 
 
 def test_minesweeper():
+    G = [list(r) for r in GRID]
     eq(minesweeper(G), [[1, -1, 1], [2, 2, 1], [-1, 1, 0]])
     eq(minesweeper([[0]]), [[0]])
     eq(minesweeper([[1]]), [[-1]])
@@ -72,6 +76,7 @@ def test_input_not_modified_and_new_matrix():
 
 
 def test_bonus_count_isolated():
+    G = [list(r) for r in GRID]
     eq(count_isolated(G), 2)
     eq(count_isolated([[1, 1], [0, 0]]), 0)
     eq(count_isolated([[1, 0, 1]]), 2)

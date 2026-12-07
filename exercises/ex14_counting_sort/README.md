@@ -50,6 +50,11 @@ min_max_positions (ex 04: it returns the PAIR (position of the min, position of 
 its table. The exam asked to read and explain this exact algorithm (Info-sup
 2019 "What is it?", Info-sup 2023 "mystery") — now you build it yourself.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `histogram(L, size)` (exercise 12): H[v] = number of occurrences of v in L (0 <= v < size). One pass over L.
+- `min_max_positions(L)` (exercise 04): (position of the first minimum, position of the first maximum). Raise Exception("empty list") if L is empty.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Given the histogram [2, 0, 3, 1] (two 0s, no 1, three 2s, one 3), write down on

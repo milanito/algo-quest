@@ -158,8 +158,10 @@ def run_one(ex, extra=(), show_all=False):
     bonus = [t for t in tests if t["bonus"]]
     ok = bool(required) and all(t["outcome"] == "passed" for t in required)
 
+    notrun = [t for t in tests if t["message"].startswith("Not run")]
+    required_shown = [t for t in required if t not in notrun]
     shown = set()
-    for t in required:
+    for t in required_shown:
         label = t["name"].replace("test_", "", 1).replace("_", " ")
         if t["outcome"] == "passed":
             base = label.split("[")[0]
@@ -177,6 +179,9 @@ def run_one(ex, extra=(), show_all=False):
                 print(textwrap.indent(t["message"], "       "))
             else:
                 print("       " + dim(t["message"]))
+    if notrun:
+        print("  %s %d more test%s not run because of the timeout above (infinite loop, or too slow: see the message)." % (yellow("⏭"), len(notrun), "s" if len(notrun) > 1 else ""))
+    bonus = [t for t in bonus if t not in notrun]
     if bonus:
         print("  " + dim("— bonus (solo corner, optional) —"))
         for t in bonus:
@@ -208,7 +213,10 @@ def run_one(ex, extra=(), show_all=False):
         for i, n in data["borrowed"]:
             m = re.search(r"def %s\(([^)]*)\):\n\s+\"\"\"(.*?)\"\"\"" % re.escape(n), vault.entry(i)["starter"], flags=re.S)
             if m:
-                print(dim("       %s(%s)  —  %s" % (n, m.group(1), " ".join(m.group(2).split()))))
+                doc = " ".join(m.group(2).split())
+                if doc.startswith("BONUS:"):
+                    doc = doc[6:].strip()
+                print(dim("       %s(%s)  —  %s" % (n, m.group(1), doc)))
         firsts = sorted(set(i for i, n in data["borrowed"]))
         print(dim("     It counts for your rank once exercise %s passes." % " and ".join("%02d" % i for i in firsts)))
 
@@ -278,6 +286,8 @@ def _gated(ex, what, force):
         return True
     print()
     print(yellow("  🔒 The %s of exercise %02d unlocks when its tests pass." % (what, ex)))
+    if progress.was_ever_passed(ex):
+        print(dim("     (your file changed since the last pass: run the test again)"))
     print("     Test:  python algo.py test %d      Hint:  python algo.py hint %d" % (ex, ex))
     print(dim("     (Honestly given up? add --force. No shame — but read the hints first.)"))
     print()
@@ -333,7 +343,10 @@ def cmd_reset(args):
     ex = int(args[0])
     path = progress.exercise_file(ex)
     if not yes:
-        ans = input("This erases YOUR code in %s and restores the starter. Type 'yes' to confirm: " % path.name)
+        try:
+            ans = input("This erases YOUR code in %s and restores the starter. Type 'yes' to confirm: " % path.name)
+        except EOFError:
+            ans = ""
         if ans.strip().lower() != "yes":
             print("Cancelled.")
             return

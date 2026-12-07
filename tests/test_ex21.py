@@ -82,5 +82,6 @@ def test_common_and_merge_unique_are_linear():
     for f in (common, merge_unique):
         A = Spy(list(range(0, 2 * n, 2)))
         B = Spy(list(range(0, 3 * n, 3)))
+        size = len(A) + len(B)  # measured BEFORE the call (a student who pops would empty the lists)
         f(A, B)
-        fits(A.reads + B.reads, 8 * (len(A) + len(B)), "list elements read by %s" % f.__name__)
+        fits(A.reads + B.reads + A.pops + B.pops, 8 * size, "list elements read by %s (lists of %d + %d cells)" % (f.__name__, n, n))

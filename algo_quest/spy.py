@@ -31,6 +31,23 @@ class Spy(list):
             self.reads += 1
             yield x
 
+    def __contains__(self, x):
+        for y in self:  # goes through __iter__: every examined cell is counted
+            if y == x:
+                return True
+        return False
+
+    def count(self, x):
+        n = 0
+        for y in self:
+            if y == x:
+                n += 1
+        return n
+
+    def index(self, x, *args):
+        self.reads += len(self)
+        return list.index(self, x, *args)
+
     def append(self, x):
         self.appends += 1
         list.append(self, x)

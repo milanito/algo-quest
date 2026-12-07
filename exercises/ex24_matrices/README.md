@@ -49,6 +49,10 @@ True
 new_list (ex 12) builds each row; the "famous bug" announced in its debrief is
 tested here. Everything in Chapter 7 uses these four tools.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `new_list(n, val)` (exercise 12): A new list of n elements, all equal to val.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Why is  M = [[0, 0, 0]] repeated 3 times (the same row object, three times) a

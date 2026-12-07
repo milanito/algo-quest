@@ -50,6 +50,8 @@ Write:
 Two pointers again (ex 11), but this time one pointer per list. Your merge will be
 the heart of merge sort in ex 22.
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Two persons each hold a sorted list of cards and play merge face to face: who

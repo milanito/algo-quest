@@ -48,6 +48,8 @@ Exercise 02 said "yes or no". Exercise 03 says "where". Look: is_present(x, L)
 is simply   first_index(x, L) != -1.   The same loop, a richer answer.
 The same "first position where something happens" idea comes back in binary search (ex 20).
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 last_index could be written by running first_index on a reversed copy of the

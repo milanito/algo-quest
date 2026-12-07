@@ -48,6 +48,8 @@ what to do at each step" of the previous exercises — with TWO indices this tim
 (the left end and the right end of the run). Keep this two-pointers idea: it
 reappears in merging sorted lists (ex 21) and in the final bosses.
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 First version, on paper: for each start, extend the run until the sum is too big

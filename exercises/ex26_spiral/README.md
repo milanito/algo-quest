@@ -48,6 +48,10 @@ Same matrix tools (ex 24, new_matrix), with a new twist: you walk in a pattern w
 four DIRECTIONS and the boundaries shrink as you go (like the zones of partition,
 ex 23, which shrank toward the middle).
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `new_matrix(rows, cols, val)` (exercise 24): A rows x cols matrix filled with val, every row a different list.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Trace the spiral on a 4x5 grid with a pencil. What are the four "boundaries" and

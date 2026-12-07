@@ -55,6 +55,11 @@ count_neighbours (ex 27) is the whole difficulty: if you wrote it well, the rest
 easy. The new difficulty is "simultaneous update": you must NOT modify the grid while
 you are still reading it. new_matrix (ex 24) gives you the second grid.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `count_neighbours(G, i, j)` (exercise 27): Number of 1 among the (up to 8) neighbours of (i, j).
+- `new_matrix(rows, cols, val)` (exercise 24): A rows x cols matrix filled with val, every row a different list.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Take a 3x3 sheet and play a few generations by hand on the blinker and on the block
@@ -63,7 +68,7 @@ wrong result? Find an example with two neighbouring cells where it matters.
 
 ## 🎒 Solo corner — on your own, at home, after the debrief
 
-BONUS  period(G, limit): the smallest p in [1, limit] with evolve(G, p) == G, or 0 if
+BONUS  period(G, limit): the smallest p in [1, limit] where evolve(G, p) gives back exactly G (compare cell by cell!), or 0 if
 none. (The blinker has period 2, the block period 1.)
 
 ---

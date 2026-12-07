@@ -58,6 +58,8 @@ Two loops one after the other: the first one walks UP while the list increases
 (like is_sorted in ex 05), the second one checks that the rest goes DOWN
 (is_sorted again, but reversed!). A pattern of consecutive phases.
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Draw the shape of a hill on paper, mark the summit. Where does the first loop

@@ -49,6 +49,8 @@ False
 Ex 02 (is_present) and ex 03 (first_index) did this in n steps on any list. When
 the list is SORTED (ex 05 checks it, ex 18/19/14 produce it) you can do much better.
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Play the game: one person thinks of a number between 1 and 1000, the others find

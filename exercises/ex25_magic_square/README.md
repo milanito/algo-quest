@@ -52,6 +52,10 @@ False
 Row sums reuse the "sum" loop of the first chapters, column sums need the
 transposed point of view (ex 24), and "each number once" is a histogram (ex 12).
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `histogram(L, size)` (exercise 12): H[v] = number of occurrences of v in L (0 <= v < size). One pass over L.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Before coding: how many sums must you compare for an n x n square? Is there a way to

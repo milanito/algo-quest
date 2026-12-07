@@ -23,6 +23,8 @@ def test_hailstone_sequences():
     eq(hailstone(1), [1])
     eq(hailstone(2), [2, 1])
     eq(hailstone(3), [3, 10, 5, 16, 8, 4, 2, 1])
+    for x in hailstone(6):
+        check(type(x) is int, "every term must be an integer (%r is a %s): use // 2, not / 2" % (x, type(x).__name__))
 
 
 def test_length():

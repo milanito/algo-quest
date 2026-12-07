@@ -49,6 +49,10 @@ swap (ex 06) is the brick of every in-place algorithm. is_sorted (ex 05) is the
 property you finally ENFORCE instead of just checking. And "shift the big ones to
 the right" is the reverse of what rotate_left did in ex 06.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `swap(L, i, j)` (exercise 06): Exchange L[i] and L[j], in place. Returns nothing.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Sort [4, 3, 1, 2] with cards on the table, one move at a time, and count the

@@ -53,6 +53,10 @@ trapped_water is "best on the left" and "best on the right": two passes with run
 maxima (like ex 04), then combine. largest_banner uses the stack of ex 30/31 in a
 smart way and the sliding-boundaries idea of ex 11.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `new_list(n, val)` (exercise 12): A new list of n elements, all equal to val.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 trapped_water: for a single tower i, what two numbers do you need? Compute them for all

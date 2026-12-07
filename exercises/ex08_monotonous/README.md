@@ -54,6 +54,11 @@ v1 chains your previous work: is_sorted (05) + reverse (07). It works, but it
 reads the list up to twice and touches it (it must put it back!). v2 is the
 "real" algorithm. Same story as ex 02: reusing is quick, optimising is better.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `is_sorted(L)` (exercise 05): True if L is in increasing order (ties allowed). Stop early.
+- `reverse(L)` (exercise 07): Reverse L in place. Returns nothing.
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Imagine the list [4, 4, 4, 7, 6]. What is the information you must remember

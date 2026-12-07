@@ -44,6 +44,8 @@ at 0. The first element is L[0], the last one is L[len(L) - 1].)
 First real brick of the chain: `count` will be reused in the very next exercise,
 then again much later (binary search, sorted lists...). Write it cleanly.
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Before coding: each of you proposes ONE tricky input for count (a list where a

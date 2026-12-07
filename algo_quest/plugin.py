@@ -36,11 +36,7 @@ def _message(excinfo):
 def pytest_runtest_setup(item):
     ex = _ex_of(item)
     if ex in TIMED_OUT:
-        pytest.fail(
-            "Not run: an earlier test of this exercise timed out. That is almost always an infinite loop: "
-            "check that the variables of your while loops really change at every turn. Fix it, then test again.",
-            pytrace=False,
-        )
+        pytest.fail("Not run: an earlier test of this exercise timed out.", pytrace=False)
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -50,7 +46,8 @@ def pytest_runtest_call(item):
 
         def on_alarm(signum, frame):
             raise TimeoutError(
-                "Timeout (> %gs): infinite loop, or an algorithm far too slow for this input size." % TIMEOUT
+                "Timeout (> %gs): either an infinite loop (do the variables of your while loops really change at every turn?) "
+                "or an algorithm far too slow for this input size (think about the cost: nested loops, repeated passes...)." % TIMEOUT
             )
 
         previous = signal.signal(signal.SIGALRM, on_alarm)
@@ -97,7 +94,7 @@ def pytest_sessionfinish(session, exitstatus):
     for ex, tests in RESULTS.items():
         required = [t for t in tests if not t["bonus"]]
         ok = bool(required) and all(t["outcome"] == "passed" for t in required)
-        if complete and not loader.solutions_mode():
+        if complete and not loader.solutions_mode() and os.environ.get("ALGO_RESULTS_FILE"):
             if ok:
                 progress.mark_passed(ex, loan=len(RESULTS) == 1 and bool(chain.USED_REFERENCE))
             else:

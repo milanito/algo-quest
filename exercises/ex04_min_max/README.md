@@ -49,6 +49,8 @@ the best candidate so far is remembered (by its position!) and challenged by
 every new element. You will call min_max_positions many times later:
 hailstones (ex 16) and counting sort (ex 14); the same "remember the best candidate" idea returns in selection sort (ex 19).
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Everyone: how do you find the tallest person in a classroom without measuring

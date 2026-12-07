@@ -52,6 +52,10 @@ values were >= 0. Now values are negative too, so the window trick fails: you ne
 a new invariant. And majority_slow is count (ex 01) in a loop; the quick one needs a
 real idea.
 
+**Functions borrowed from earlier exercises** (the file imports them for you; if yours does not pass yet, the reference version is lent to you):
+
+- `count(x, L)` (exercise 01): Return the number of occurrences of x in L (L is not modified).
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 max_run_sum: let best_ending_here be the best sum of a run that ENDS exactly at the

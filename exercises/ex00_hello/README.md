@@ -55,6 +55,8 @@ They mean "use MY function `count` from exercise 01". If yours already passes
 its tests, YOUR code is used. If not, the Library lends you a reference copy
 so that you are never blocked. Your work builds up, exercise after exercise.
 
+
+
 ## 🗣️ Team talk — 3 minutes, BEFORE anyone touches the keyboard
 
 Each of you says out loud, in one sentence: "a function is ...". Compare. Then
