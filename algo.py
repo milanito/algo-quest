@@ -134,6 +134,8 @@ def run_one(ex, extra=(), show_all=False):
     os.close(fd)
     env = dict(os.environ, ALGO_RESULTS_FILE=report)
     cmd = [sys.executable, "-m", "pytest", "tests/test_ex%02d.py" % ex, "-q", "--tb=no", "-p", "no:cacheprovider"] + list(extra)
+    if any(x.startswith("--durations") for x in extra) and not any(x.startswith("--durations-min") for x in extra):
+        cmd += ["--durations-min=0"]
     print(dim("  running the tests of exercise %02d... (a test stuck in an infinite loop is stopped after a few seconds)" % ex), flush=True)
     proc = subprocess.run(cmd, cwd=str(ROOT), env=env, capture_output=True, text=True)
     try:
@@ -149,6 +151,16 @@ def run_one(ex, extra=(), show_all=False):
 
     print()
     print(bold("━━━ Exercise %02d · %s ━━━" % (ex, e["title"])))
+    if any(x.startswith("--durations") for x in extra):
+        lines = proc.stdout.splitlines()
+        for k, line in enumerate(lines):
+            if "slowest" in line and "durations" in line:
+                print(dim("  " + line.strip("= ")))
+                for l2 in lines[k + 1:]:
+                    if l2.startswith("=") or not l2.strip():
+                        break
+                    print(dim("    " + l2))
+                break
     if data is None or str(ex) not in data["results"]:
         print(red("  The test runner could not run. Here is what pytest said:"))
         print(textwrap.indent((proc.stdout + proc.stderr).strip()[-1500:], "    "))
@@ -179,8 +191,11 @@ def run_one(ex, extra=(), show_all=False):
                 print(textwrap.indent(t["message"], "       "))
             else:
                 print("       " + dim(t["message"]))
-    if notrun:
-        print("  %s %d more test%s not run because of the timeout above (infinite loop, or too slow: see the message)." % (yellow("⏭"), len(notrun), "s" if len(notrun) > 1 else ""))
+    nr_req = [t for t in notrun if not t["bonus"]]
+    if nr_req:
+        print("  %s %d more test%s (of the %d above) not run because of the timeout: too slow, or an infinite loop." % (yellow("⏭"), len(nr_req), "s" if len(nr_req) > 1 else "", len(required)))
+    elif notrun:
+        print(dim("  (bonus tests not run because of the timeout)"))
     bonus = [t for t in bonus if t not in notrun]
     if bonus:
         print("  " + dim("— bonus (solo corner, optional) —"))
@@ -218,7 +233,8 @@ def run_one(ex, extra=(), show_all=False):
                     doc = doc[6:].strip()
                 print(dim("       %s(%s)  —  %s" % (n, m.group(1), doc)))
         firsts = sorted(set(i for i, n in data["borrowed"]))
-        print(dim("     It counts for your rank once exercise %s passes." % " and ".join("%02d" % i for i in firsts)))
+        print(dim("     It counts for your rank once exercise%s %s pass%s." % (
+            "s" if len(firsts) > 1 else "", " and ".join("%02d" % i for i in firsts), "" if len(firsts) > 1 else "es")))
 
     path = progress.exercise_file(ex)
     problems = toolbox.check_file(path, vault.entry(ex).get("allow", [])) if path else []
@@ -236,9 +252,20 @@ def run_one(ex, extra=(), show_all=False):
 
 def cmd_test(args):
     show_all = "--all" in args
-    extra = [x for x in args if x.startswith("-") and x != "--all" and not x[1:].isdigit()]
-    args = [x for x in args if not x.startswith("-")]
-    ids = parse_ids(args)
+    extra, rest, i = [], [], 0
+    while i < len(args):
+        a = args[i]
+        if a == "--all":
+            pass
+        elif a in ("-k", "-m", "--durations", "--maxfail") and i + 1 < len(args):
+            extra += [a, args[i + 1]]
+            i += 1
+        elif a.startswith("-") and not a[1:].isdigit():
+            extra.append(a)
+        else:
+            rest.append(a)
+        i += 1
+    ids = parse_ids(rest)
     results = [run_one(i, extra, show_all) for i in ids]
     if len(ids) > 1:
         print()

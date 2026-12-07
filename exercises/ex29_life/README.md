@@ -23,7 +23,7 @@ Write (reuse count_neighbours from ex 27 and new_matrix from ex 24):
   next_generation(G)         the NEW grid after one generation. G is not modified!
   evolve(G, n)               the grid after n generations (n >= 0).
   population(G)              the number of living cells.
-  is_stable(G)               True if next_generation(G) is equal to G.
+  is_stable(G)               True if next_generation(G) gives back exactly G (compare the cells with loops).
 ```
 
 ## 🧪 Examples

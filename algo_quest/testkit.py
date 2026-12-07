@@ -51,6 +51,9 @@ def fn(ex, name):
         except (AssertionError, pytest.fail.Exception, TimeoutError):
             raise
         except RecursionError:
+            if _RECURSION_SHOWN:
+                raise AssertionError("%s -> RecursionError again (same cause as the first one above)." % shown)
+            _RECURSION_SHOWN.append(1)
             raise AssertionError(
                 "%s -> RecursionError: the recursion is too deep for this input.\n"
                 "   Either a base case is missing, or the method is too weak for this input\n"
@@ -102,14 +105,18 @@ def check(cond, message):
         raise AssertionError(message)
 
 
-def fits(value, limit, what):
+_RECURSION_SHOWN = []
+
+
+def fits(value, limit, what, advice=None):
     """Assert value <= limit with a readable message (for 'cost' checks)."""
     if value > limit:
         raise AssertionError(
             "%s\n   %s: %d  — but at most %d are allowed.\n"
-            "   Too much work: either read each cell ONCE into a variable instead of again and again,\n"
-            "   or the algorithm itself can be smarter (see the statement for the expected cost)."
-            % (_LAST["call"], what, value, limit)
+            "   %s"
+            % (_LAST["call"], what, value, limit,
+               advice or "Too much work for this input size: compare with the cost announced in the statement\n"
+               "   (read each cell once, no extra pass, no needless swap, or a smarter algorithm).")
         )
 
 

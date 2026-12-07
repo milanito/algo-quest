@@ -56,7 +56,7 @@ def test_at_most_n_minus_one_swaps():
     rnd.shuffle(values)
     L = Spy(values)
     selection_sort(L)
-    eq(L.plain(), list(range(n)))
+    check(L.plain() == list(range(n)), "the list is not sorted at the end (n = %d): fix correctness first, this test is about the number of writes" % n)
     fits(L.writes, 2 * (n - 1), "cell writes for n = %d (one swap writes 2 cells; at most n - 1 swaps are allowed: do not swap when the minimum is already in place)" % n)
 
 

@@ -65,7 +65,7 @@ columns, diagonals) and agree on a function for each.
 ## 🎒 Solo corner — on your own, at home, after the debrief
 
 BONUS  magic_constant(n): the sum every row must have in a perfect magic square of size
-n, WITHOUT building any square (add 1 + 2 + ... + n*n, then divide by n).
+n, WITHOUT building any square (add 1 + 2 + ... + n*n, then divide by n with an INTEGER division, //).
 
 ---
 
