@@ -22,6 +22,7 @@ def _bound_names(tree):
     return names
 
 
+LIST_CAPITALS = set("LABCMGHTPQRUVW")  # course habit: these capital letters name lists (N, K, S, I, J are numbers)
 LIST_MAKERS = {"new_list", "new_matrix", "list", "extract"}
 
 
@@ -66,7 +67,7 @@ def _list_names(tree):
                     if isinstance(sub, ast.Name):
                         numeric.add(sub.id)
         # course convention: capitalised parameters (L, A, B, M...) are lists, unless used as numbers
-        names.update(p for p in params if p[:1].isupper() and p not in numeric)
+        names.update(p for p in params if p in LIST_CAPITALS and p not in numeric)
         texty = set()
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("ord", "chr"):

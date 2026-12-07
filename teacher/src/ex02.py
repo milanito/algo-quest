@@ -127,12 +127,12 @@ def test_returns_a_real_boolean():
 def test_stops_as_soon_as_found():
     L = Spy([5, 6, 7] + [1] * 5000)
     eq(is_present(5, L), True)
-    fits(L.reads, 4, "list elements read")
+    fits(L.reads, 4, "list elements read", "Stop as soon as you have the answer: do not go on reading the rest of the list.")
     L = Spy([1] * 5000)
     L[10] = 42
     L.reset()
     eq(is_present(42, L), True)
-    fits(L.reads, 13, "list elements read")
+    fits(L.reads, 13, "list elements read", "Stop as soon as you find x: do not go on reading the rest of the list.")
 
 
 def test_absent_reads_each_element_at_most_once_or_twice():

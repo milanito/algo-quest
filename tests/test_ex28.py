@@ -107,4 +107,5 @@ def test_search_rows_uses_binary_search_on_each_row():
     G = [Spy([i + j for j in range(cols)]) for i in range(rows)]
     eq(search_rows(G, 10 ** 9), False)
     total = sum(r.reads for r in G)
-    fits(total, rows * (2 * 13 + 6), "cells read (about log2(cols) per row)")
+    fits(total, rows * (2 * 13 + 6), "cells read (about log2(cols) per row)",
+         "search_rows must call binary_search(row, x) on each row (about log2(cols) reads per row), not scan the rows.")

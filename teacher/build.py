@@ -233,7 +233,7 @@ def main():
         (ROOT / "teacher" / "solutions" / fname).write_text(m.SOLUTION.strip("\n") + "\n", encoding="utf-8")
         data["ex"]["%02d" % m.ID] = {
             "slug": m.SLUG, "title": m.TITLE, "chapter": m.CHAPTER,
-            "hints": [textwrap.dedent(h).strip() for h in m.HINTS], "debrief": m.DEBRIEF.strip(),
+            "hints": [textwrap.dedent(h).strip("\n").rstrip() for h in m.HINTS], "debrief": m.DEBRIEF.strip(),
             "solution": m.SOLUTION.strip("\n") + "\n", "starter": starter,
             "allow": list(getattr(m, "ALLOW", [])),
         }

@@ -143,6 +143,8 @@ def test_bonus_palindromes():
     eq(is_palindrome([1, 2, 3, 2, 1]), True)
     eq(is_palindrome([1, 2, 2, 1]), True)
     eq(is_palindrome([1, 2, 3]), False)
+    eq(is_palindrome([1, 2, 3, 1]), False)
+    eq(is_palindrome([1, 2, 5, 2, 3, 1]), False)
     eq(is_palindrome([]), True)
     eq(is_palindrome([5]), True)
 

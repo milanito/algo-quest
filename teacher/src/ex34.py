@@ -15,7 +15,7 @@ Write three functions (the list is never modified):
   max_run_sum(L)       L is a non-empty list of integers (positive or negative). Return the
                        largest sum of a NON-EMPTY run of consecutive elements.
                        It must take ONE pass: the tests use 200 000 elements.
-  majority_slow(L)     the value appearing MORE THAN len(L) / 2 times, or None if there is
+  majority_slow(L)     the value appearing MORE THAN half of len(L) times (2 * count > len(L)), or None if there is
                        none. Slow version allowed: use count from ex 01. (Values are
                        integers, any size.)
   majority(L)          the same answer, but in ONE pass, WITHOUT any table and with only

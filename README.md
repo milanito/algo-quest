@@ -52,7 +52,7 @@ try `python3` or `py`).
 | `python algo.py doctor` | check the installation |
 
 You can also use plain pytest: `python -m pytest tests/test_ex05.py`.
-Extra pytest flags work after the number, for example `python algo.py test 5 -k sorted`;
+Extra pytest flags work after the number, for example `python algo.py test 5 -k sorted` or `python algo.py test 5 --durations=3`;
 `python algo.py test 5 --all` shows every toolbox warning instead of the first 15.
 A test stuck in an infinite loop is stopped after about 4 seconds, and the remaining tests
 of that exercise are not run until you fix the loop.

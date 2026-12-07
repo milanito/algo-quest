@@ -129,13 +129,13 @@ def test_when_x_is_alone_both_agree():
 def test_first_index_stops_early():
     L = Spy([0, 0, 42] + [0] * 5000)
     eq(first_index(42, L), 2)
-    fits(L.reads, 5, "list elements read")
+    fits(L.reads, 5, "list elements read", "Stop as soon as you have the answer: do not go on reading the rest of the list.")
 
 
 def test_last_index_walks_from_the_end():
     L = Spy([0] * 5000 + [42, 0, 0])
     eq(last_index(42, L), 5000)
-    fits(L.reads, 8, "list elements read")
+    fits(L.reads, 8, "list elements read", "Stop as soon as you have the answer: do not go on reading the rest of the list.")
 
 
 def test_the_list_is_not_modified():
