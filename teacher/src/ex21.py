@@ -217,6 +217,20 @@ def test_common_and_merge_unique_are_linear():
         f(A, B)
         fits(A.reads + B.reads + A.pops + B.pops, 8 * size, "list elements read by %s (lists of %d + %d cells)" % (f.__name__, n, n))
 
+def test_long_tails():
+    eq(merge([1], [2, 3, 4, 5]), [1, 2, 3, 4, 5])
+    eq(merge([2, 3, 4, 5], [1]), [1, 2, 3, 4, 5])
+    eq(merge_unique([1], [1, 2, 3, 4]), [1, 2, 3, 4])
+    eq(merge_unique([1, 2, 3, 4], [4]), [1, 2, 3, 4])
+    eq(merge_unique([1, 2, 3, 4], [0]), [0, 1, 2, 3, 4])
+    eq(merge_unique([5], [1, 2, 3, 5, 7, 8]), [1, 2, 3, 5, 7, 8])
+    eq(common([1, 2, 3, 4], [4]), [4])
+    eq(common([4], [1, 2, 3, 4]), [4])
+
+def test_equal_values_followed_by_more_values():
+    eq(merge_unique([1, 2, 3], [1, 5]), [1, 2, 3, 5])
+    eq(merge_unique([1, 5], [1, 2, 3]), [1, 2, 3, 5])
+
 '''
 
 HINTS = [

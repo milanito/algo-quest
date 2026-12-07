@@ -64,3 +64,9 @@ def test_bonus_fibonacci_list():
     eq(fibonacci_list(2), [0, 1])
     eq(fibonacci_list(10), [0, 1, 1, 2, 3, 5, 8, 13, 21, 34])
     check(check_lucas(fibonacci_list(30)) is True, "check_lucas should accept the Fibonacci list")
+def test_check_lucas_every_position():
+    eq(check_lucas([1, 1, 3]), False)
+    eq(check_lucas([1, 2, 4]), False)
+    eq(check_lucas([1, 2, 3, 4]), False)
+    eq(check_lucas([0, 1, 1, 2, 4]), False)
+    eq(check_lucas([2, 1, 3, 4, 7, 11]), True)

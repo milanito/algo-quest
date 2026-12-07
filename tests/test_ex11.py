@@ -97,3 +97,7 @@ def test_bonus_max_window_sum():
     eq(max_window_sum(L, 4), best)
     big = [1] * 40000
     eq(max_window_sum(big, 20000), 20000)
+def test_bonus_window_as_long_as_the_list():
+    eq(max_window_sum([1, 2, 3], 3), 6)
+    eq(max_window_sum([5], 1), 5)
+    eq(max_window_sum([-3, -1], 2), -4)

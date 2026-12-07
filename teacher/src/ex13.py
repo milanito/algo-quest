@@ -202,6 +202,12 @@ def test_bonus_anagrams():
     eq(is_anagram("aab", "abb"), False)
     eq(is_anagram("", ""), True)
     eq(is_anagram("ab", "abc"), False)
+def test_control_characters_are_counted_too():
+    h = char_histogram(chr(1) + chr(1) + "a")
+    eq(h[1], 2)
+    eq(most_frequent_char(chr(1) + chr(1) + "a"), (chr(1), 2))
+    eq(most_frequent_char(chr(0) + chr(1) + chr(1)), (chr(1), 2))
+
 '''
 
 HINTS = [

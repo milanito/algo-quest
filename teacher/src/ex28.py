@@ -237,6 +237,22 @@ def test_search_rows_uses_binary_search_on_each_row():
     fits(total, rows * (2 * 13 + 6), "cells read (about log2(cols) per row)",
          "search_rows must call binary_search(row, x) on each row (about log2(cols) reads per row), not scan the rows.")
 
+def test_one_row_and_one_column():
+    ROW = [[1, 3, 5, 7]]
+    COL = [[1], [3], [5], [7]]
+    for X in (ROW, COL):
+        eq(search_matrix(X, 5), True)
+        eq(search_matrix(X, 4), False)
+        eq(search_rows(X, 7), True)
+        eq(search_rows(X, 0), False)
+        eq(count_less(X, 5), 2)
+        eq(count_less(X, 100), 4)
+
+def test_bonus_kth_one_row_or_column():
+    eq(kth_in_matrix([[1, 3, 5, 7]], 3), 5)
+    eq(kth_in_matrix([[1], [3], [5], [7]], 4), 7)
+    eq(kth_in_matrix([[1, 3, 5, 7]], 1), 1)
+
 '''
 
 HINTS = [

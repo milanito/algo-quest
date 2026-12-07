@@ -237,6 +237,17 @@ def test_bonus_period():
     eq(period(BLINK_H, 2), 2)
     eq(period(BLINK_H, 1), 0)
     eq(period([[1, 0], [0, 0]], 5), 0)
+def test_one_row_and_non_square_grids():
+    eq(next_generation([[1, 1, 1]]), [[0, 1, 0]])
+    eq(next_generation([[0, 1, 0]]), [[0, 0, 0]])
+    eq(next_generation([[1, 1, 0, 0], [1, 1, 0, 0]]), [[1, 1, 0, 0], [1, 1, 0, 0]])
+    eq(population([[1, 0, 1, 1]]), 3)
+
+def test_is_stable_one_row():
+    eq(is_stable([[1, 1, 1]]), False)
+    eq(is_stable([[0, 0, 0]]), True)
+    eq(is_stable([[1, 1, 1], [1, 1, 1]]), False)
+
 '''
 
 HINTS = [

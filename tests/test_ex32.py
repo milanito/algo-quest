@@ -97,3 +97,11 @@ def test_price_equal_to_the_maximum():
     eq(max_books([10000, 5], 10005), 2)
     eq(cheapest_basket([10000, 10000], 2), 20000)
     eq(max_books([10000], 10000), 1)
+
+def test_bonus_best_value_3_exact_budget():
+    P = [3, 4, 5]
+    V = [10, 20, 30]
+    eq(best_value_3(P, V, 3), 10)
+    eq(best_value_3(P, V, 7), 30)
+    eq(best_value_3(P, V, 12), 60)
+    eq(best_value_3(P, V, 2), 0)

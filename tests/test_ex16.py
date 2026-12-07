@@ -68,3 +68,8 @@ def test_longest_ties_and_bounds():
     eq(longest_hailstone(19), 18)   # 18 and 19 both have 21 terms: the smallest start wins
     eq(longest_hailstone(7), 7)     # N itself must be tried
     eq(longest_hailstone(9), 9)
+
+def test_longest_small_bounds():
+    eq(longest_hailstone(1), 1)
+    eq(longest_hailstone(2), 2)
+    eq(longest_hailstone(3), 3)

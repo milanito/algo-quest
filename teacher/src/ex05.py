@@ -144,6 +144,13 @@ def test_bonus_strictly_sorted():
     eq(is_strictly_sorted([1, 5, 5]), False)
     eq(is_strictly_sorted([]), True)
     eq(is_strictly_sorted([9]), True)
+def test_first_pair_is_checked():
+    eq(is_strictly_sorted([1, 1, 2, 3]), False)
+    eq(is_strictly_sorted([3, 3, 5]), False)
+    eq(is_strictly_sorted([2, 1, 3]), False)
+    eq(is_sorted([2, 1, 3]), False)
+    eq(is_sorted([2, 1]), False)
+
 '''
 
 HINTS = [

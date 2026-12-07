@@ -70,3 +70,6 @@ def test_bonus_spiral_positions():
     eq(spiral_positions(3, 1), [(0, 0), (1, 0), (2, 0)])
     eq(len(spiral_positions(5, 4)), 20)
     eq(spiral_positions(3, 3)[8], (1, 1))
+def test_ring_sum_beyond_the_centre():
+    eq(ring_sum([[1, 2], [3, 4]], 1), 0)
+    eq(ring_sum([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 2), 0)

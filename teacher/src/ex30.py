@@ -273,6 +273,27 @@ def test_bonus_shortest_path():
     eq(shortest_path(copy(G), (0, 0), (3, 0)), -1)
     eq(shortest_path(copy(G), (0, 0), (0, 3)), -1)   # goal is water
     eq(shortest_path(copy(G), (0, 3), (0, 0)), -1)   # start is water
+def test_bonus_shortest_path_asymmetric_cases():
+    H = [[1, 1, 1],
+         [0, 0, 1],
+         [1, 1, 1]]
+    eq(shortest_path(copy(H), (0, 2), (2, 0)), 4)
+    eq(shortest_path(copy(H), (2, 0), (0, 2)), 4)
+    eq(shortest_path(copy(H), (0, 0), (0, 1)), 1)
+    eq(shortest_path(copy(H), (0, 1), (0, 0)), 1)
+    eq(shortest_path(copy(H), (1, 0), (0, 0)), -1)    # start is water, while H[0][1] is land
+    eq(shortest_path(copy(H), (0, 0), (1, 0)), -1)    # goal is water, while H[0][1] is land
+    eq(shortest_path(copy(H), (1, 1), (0, 0)), -1)
+
+def test_one_row_grid():
+    eq(count_islands([[1, 1, 0, 1]]), 2)
+    eq(biggest_island([[1, 1, 0, 1]]), 2)
+    eq(island_size([[1, 1, 0, 1]], 0, 0), 2)
+
+def test_bonus_shortest_path_one_row():
+    eq(shortest_path([[1, 1, 1]], (0, 0), (0, 2)), 2)
+    eq(shortest_path([[1, 0, 1]], (0, 0), (0, 2)), -1)
+
 '''
 
 HINTS = [
