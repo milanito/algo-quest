@@ -1,0 +1,36 @@
+from algo_quest import previous
+
+new_matrix = previous(24, "new_matrix")
+
+
+def in_grid(G, i, j):
+    return 0 <= i < len(G) and 0 <= j < len(G[0])
+
+
+def count_neighbours(G, i, j):
+    cpt = 0
+    for di in range(-1, 2):
+        for dj in range(-1, 2):
+            if (di != 0 or dj != 0) and in_grid(G, i + di, j + dj):
+                cpt = cpt + G[i + di][j + dj]
+    return cpt
+
+
+def minesweeper(G):
+    N = new_matrix(len(G), len(G[0]), 0)
+    for i in range(len(G)):
+        for j in range(len(G[0])):
+            if G[i][j] == 1:
+                N[i][j] = -1
+            else:
+                N[i][j] = count_neighbours(G, i, j)
+    return N
+
+
+def count_isolated(G):
+    cpt = 0
+    for i in range(len(G)):
+        for j in range(len(G[0])):
+            if G[i][j] == 1 and count_neighbours(G, i, j) == 0:
+                cpt = cpt + 1
+    return cpt

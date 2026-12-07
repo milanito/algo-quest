@@ -1,0 +1,41 @@
+from algo_quest import previous
+
+histogram = previous(12, "histogram")
+
+
+def char_histogram(text):
+    codes = []
+    for i in range(len(text)):
+        codes.append(ord(text[i]))
+    return histogram(codes, 256)
+
+
+def distinct_chars(text):
+    H = char_histogram(text)
+    cpt = 0
+    for k in range(256):
+        if H[k] > 0:
+            cpt = cpt + 1
+    return cpt
+
+
+def most_frequent_char(text):
+    if len(text) == 0:
+        raise Exception("empty text")
+    H = char_histogram(text)
+    best = 0
+    for k in range(1, 256):
+        if H[k] > H[best]:
+            best = k
+    return (chr(best), H[best])
+
+
+def is_anagram(a, b):
+    if len(a) != len(b):
+        return False
+    Ha = char_histogram(a)
+    Hb = char_histogram(b)
+    for k in range(256):
+        if Ha[k] != Hb[k]:
+            return False
+    return True
