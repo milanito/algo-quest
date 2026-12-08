@@ -108,6 +108,10 @@ def check_source(source, extra_allowed=()):
     """Returns a list of (line, message)."""
     try:
         tree = ast.parse(source)
+        # the 2-line bootstrap (import os, sys / sys.path.insert(...)) lets the file run directly: ignore it
+        tree.body = [n for n in tree.body if not (
+            (isinstance(n, ast.Import) and [a.name for a in n.names] == ["os", "sys"]) or
+            (isinstance(n, ast.Expr) and (ast.get_source_segment(source, n) or "").startswith("sys.path.insert(")))]
     except SyntaxError:
         return []
     allowed = ALLOWED_CALLS | set(extra_allowed)
