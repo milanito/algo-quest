@@ -54,7 +54,21 @@ def load_src(path):
     missing = [k for k in REQUIRED if not hasattr(mod, k)]
     if missing:
         sys.exit("%s: missing fields %s" % (path.name, missing))
+    mod.STARTER = bootstrap(mod.STARTER)
+    mod.SOLUTION = bootstrap(mod.SOLUTION)
     return mod
+
+
+BOOTSTRAP = (
+    "import os, sys  # (these 2 lines let you run this file directly, e.g. with the play button of your editor)\n"
+    "sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), \"..\", \"..\"))\n"
+    "from algo_quest import previous")
+
+
+def bootstrap(text):
+    if "from algo_quest import previous" in text and "import os, sys" not in text:
+        text = text.replace("from algo_quest import previous", BOOTSTRAP, 1)
+    return text
 
 
 def block(text):

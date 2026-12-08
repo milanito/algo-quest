@@ -1,3 +1,5 @@
+import os, sys  # (these 2 lines let you run this file directly, e.g. with the play button of your editor)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from algo_quest import previous
 
 min_max_positions = previous(4, "min_max_positions")
