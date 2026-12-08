@@ -423,7 +423,11 @@ def cmd_doctor():
         print("  pytest  :", pytest.__version__, green("ok"))
     except ImportError:
         ok = False
-        print("  pytest  :", red("missing  →  pip install -r requirements.txt"))
+        print("  pytest  :", red("missing"))
+        print("            Create a virtual environment, then install pytest inside it:")
+        print("              python3 -m venv .venv && source .venv/bin/activate   (Windows: .venv\\Scripts\\activate)")
+        print("              pip install -r requirements.txt")
+        print("            (or with your system packages: Arch  sudo pacman -S python-pytest ; Debian/Ubuntu  sudo apt install python3-pytest)")
     print("  vault   :", green("ok") if vault.ids() else red("broken"), "(%d exercises)" % len(vault.ids()))
     missing = [i for i in vault.ids() if progress.exercise_file(i) is None]
     print("  files   :", green("ok") if not missing else red("missing exercise files: %s" % missing))
@@ -445,6 +449,12 @@ def main(argv):
         "show": cmd_show,
         "reset": cmd_reset,
     }
+    if cmd in ("test", "t"):
+        try:
+            import pytest  # noqa: F401
+        except ImportError:
+            sys.exit("pytest is not installed in this Python. Run  python algo.py doctor  for the (short) fix:\n"
+                     "a virtual environment (python3 -m venv .venv, then activate it) and  pip install -r requirements.txt")
     if cmd == "doctor":
         return cmd_doctor()
     if cmd in ("-h", "--help", "help"):
