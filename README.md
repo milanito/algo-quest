@@ -15,11 +15,20 @@ gently and end with problems that almost nobody solves.
 ```bash
 git clone <URL-OF-THIS-REPO>
 cd algo-quest
+python3 -m venv .venv                 # a private Python environment (once)
+source .venv/bin/activate             # Windows: .venv\Scripts\activate   (every new terminal)
 pip install -r requirements.txt       # only pytest
 python algo.py doctor                 # checks that everything works
 python algo.py status                 # your map and your rank
 python algo.py test 0                 # try exercise 0 (it will say TODO)
 ```
+
+> **"error: externally-managed-environment"** (Arch, recent Debian/Ubuntu/Fedora, macOS with
+> Homebrew...): your system refuses `pip install` outside a virtual environment. That is normal:
+> use the `venv` lines above (never `--break-system-packages`). On Debian/Ubuntu you may first need
+> `sudo apt install python3-venv`. Alternative without venv: install pytest with your system package
+> manager (Arch: `sudo pacman -S python-pytest`, Debian/Ubuntu: `sudo apt install python3-pytest`).
+> Later, in a new terminal, just run `source .venv/bin/activate` again before `python algo.py ...`.
 
 Each exercise has its own folder, for example `exercises/ex05_is_sorted/`:
 
